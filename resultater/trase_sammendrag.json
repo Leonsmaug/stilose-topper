@@ -1,0 +1,67 @@
+{
+  "kandidater": 262,
+  "beregnet": 181,
+  "gevinst_median_t": 1.12,
+  "forslag": [
+    {
+      "fid": 1152,
+      "navn": "Kvitaberg",
+      "hoyde": 1404,
+      "kommune": "Luster",
+      "gangtid_naa_t": 7.53,
+      "ny_gangtid_t": 4.85,
+      "gevinst_t": 2.68,
+      "ny_sti_t": 4.5,
+      "ny_sti_km": 9.13,
+      "stigning_m": 764.47
+    },
+    {
+      "fid": 88,
+      "navn": "Nørdre Svartdalspiggen",
+      "hoyde": 2137,
+      "kommune": "Lom",
+      "gangtid_naa_t": 7.89,
+      "ny_gangtid_t": 5.7,
+      "gevinst_t": 2.19,
+      "ny_sti_t": 4.17,
+      "ny_sti_km": 10.9,
+      "stigning_m": 899.02
+    },
+    {
+      "fid": 562,
+      "navn": "Tverrdalstind",
+      "hoyde": 1585,
+      "kommune": "Luster",
+      "gangtid_naa_t": 5.56,
+      "ny_gangtid_t": 3.39,
+      "gevinst_t": 2.17,
+      "ny_sti_t": 3.39,
+      "ny_sti_km": 6.04,
+      "stigning_m": 1136.96
+    },
+    {
+      "fid": 38,
+      "navn": "Nautgardstinden",
+      "hoyde": 2258,
+      "kommune": "Lom",
+      "gangtid_naa_t": 5.52,
+      "ny_gangtid_t": 3.36,
+      "gevinst_t": 2.16,
+      "ny_sti_t": 3.34,
+      "ny_sti_km": 10.24,
+      "stigning_m": 958.58
+    },
+    {
+      "fid": 307,
+      "navn": "Vulueggi",
+      "hoyde": 1748,
+      "kommune": "Skjåk",
+      "gangtid_naa_t": 6.21,
+      "ny_gangtid_t": 4.12,
+      "gevinst_t": 2.09,
+      "ny_sti_t": 3.21,
+      "ny_sti_km": 9.61,
+      "stigning_m": 707.6
+    }
+  ]
+}

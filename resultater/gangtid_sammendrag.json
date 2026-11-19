@@ -1,0 +1,123 @@
+{
+  "celle_m": 20.0,
+  "bounds_utm33": [
+    56000,
+    6763000,
+    219000,
+    6931000
+  ],
+  "startceller": 718148,
+  "veier_km_bil": 16197,
+  "veier_km_alle_overture": 36746,
+  "topper_seks_kommuner": 472,
+  "andel_innen_t": {
+    "1": 0.0657,
+    "2": 0.2267,
+    "3": 0.4449,
+    "4": 0.5953,
+    "5": 0.7797
+  },
+  "median_t": 3.44,
+  "maks_t": 9.99,
+  "uten_verdi": 0,
+  "per_kommune": [
+    {
+      "kommune": "Lom",
+      "antall": 146,
+      "median": 3.940000057220459,
+      "innen_3t": 0.3400000035762787
+    },
+    {
+      "kommune": "Luster",
+      "antall": 101,
+      "median": 3.759999990463257,
+      "innen_3t": 0.3400000035762787
+    },
+    {
+      "kommune": "Skjåk",
+      "antall": 58,
+      "median": 3.059999942779541,
+      "innen_3t": 0.5
+    },
+    {
+      "kommune": "Vang",
+      "antall": 53,
+      "median": 2.259999990463257,
+      "innen_3t": 0.7200000286102295
+    },
+    {
+      "kommune": "Vågå",
+      "antall": 70,
+      "median": 2.940000057220459,
+      "innen_3t": 0.5299999713897705
+    },
+    {
+      "kommune": "Årdal",
+      "antall": 44,
+      "median": 2.6700000762939453,
+      "innen_3t": 0.5199999809265137
+    }
+  ],
+  "lengst_unna": [
+    {
+      "navn": "Knutsholstinden",
+      "hoyde": 2341,
+      "kommune": "Vågå",
+      "gangtid_t": 9.989999771118164
+    },
+    {
+      "navn": "Rolandsnosi",
+      "hoyde": 1516,
+      "kommune": "Luster",
+      "gangtid_t": 9.640000343322754
+    },
+    {
+      "navn": "Nørdre Skarvflytinden",
+      "hoyde": 2073,
+      "kommune": "Vågå",
+      "gangtid_t": 9.489999771118164
+    },
+    {
+      "navn": "Sentraltind",
+      "hoyde": 2348,
+      "kommune": "Luster",
+      "gangtid_t": 9.25
+    },
+    {
+      "navn": "Storen",
+      "hoyde": 2405,
+      "kommune": "Luster",
+      "gangtid_t": 9.09000015258789
+    },
+    {
+      "navn": "Midtmaradalsryggen",
+      "hoyde": 1749,
+      "kommune": "Årdal",
+      "gangtid_t": 8.5600004196167
+    },
+    {
+      "navn": "Vesle Knutsholstinden",
+      "hoyde": 2205,
+      "kommune": "Vågå",
+      "gangtid_t": 8.529999732971191
+    },
+    {
+      "navn": "Nestnørdre Knutsholstinden",
+      "hoyde": 2185,
+      "kommune": "Vågå",
+      "gangtid_t": 8.529999732971191
+    },
+    {
+      "navn": "Midtre Skarvflytinden",
+      "hoyde": 2154,
+      "kommune": "Vågå",
+      "gangtid_t": 8.520000457763672
+    },
+    {
+      "navn": "Mesmogtinden",
+      "hoyde": 2264,
+      "kommune": "Vågå",
+      "gangtid_t": 8.460000038146973
+    }
+  ]
+}
