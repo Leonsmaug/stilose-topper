@@ -1,0 +1,87 @@
+{
+  "antall": 2997,
+  "dem_feil": 0,
+  "avvik_dem_median_m": 33,
+  "avvik_dem_p90_m": 271,
+  "flagg_dem": 381,
+  "flagg_ssr": 74,
+  "flagg_begge": 22,
+  "flagg_totalt": 433,
+  "hoydeavvik_median_m": -2.7,
+  "hoydeavvik_abs_over_50m": 74,
+  "andel_innen_1km_registrert": 0.1875,
+  "andel_innen_1km_dem_topp": 0.1859,
+  "bytter_klasse_1km": 27,
+  "verste": [
+    {
+      "navn": "Kroenestjahke",
+      "hoyde": 1055,
+      "dem_maks": 1054.0,
+      "avvik_dem_m": 300.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Veslberget",
+      "hoyde": 1092,
+      "dem_maks": 1101.0,
+      "avvik_dem_m": 300.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Raudskarvfjellet",
+      "hoyde": 1843,
+      "dem_maks": 1847.0,
+      "avvik_dem_m": 300.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Skiriaksla",
+      "hoyde": 1258,
+      "dem_maks": 1291.0,
+      "avvik_dem_m": 300.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Folarskardnuten",
+      "hoyde": 1933,
+      "dem_maks": 1927.0,
+      "avvik_dem_m": 300.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Smiugjelsoksle",
+      "hoyde": 1868,
+      "dem_maks": 1885.0,
+      "avvik_dem_m": 300.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Mjefjellsknubban",
+      "hoyde": 1247,
+      "dem_maks": 1299.0,
+      "avvik_dem_m": 299.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Blåloftet",
+      "hoyde": 1235,
+      "dem_maks": 1283.0,
+      "avvik_dem_m": 299.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Geitkampen",
+      "hoyde": 1327,
+      "dem_maks": 1345.0,
+      "avvik_dem_m": 299.0,
+      "avvik_ssr_m": 0.0
+    },
+    {
+      "navn": "Dugurdskampen",
+      "hoyde": 1445,
+      "dem_maks": 1482.0,
+      "avvik_dem_m": 299.0,
+      "avvik_ssr_m": 650.0
+    }
+  ]
+}

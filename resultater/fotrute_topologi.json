@@ -1,0 +1,42 @@
+{
+ "segmenter": 138290,
+ "km": 54469,
+ "tol_0m": {
+  "noder": 135457,
+  "lose_ender": 15270,
+  "komponenter": 4646,
+  "storste_km": 4521,
+  "andel_storste": 8.3,
+  "andel_10_storste": 30.0,
+  "komp_under_1km": 849.0
+ },
+ "tol_1m": {
+  "noder": 134770,
+  "lose_ender": 14506,
+  "komponenter": 4402,
+  "storste_km": 8764,
+  "andel_storste": 16.2,
+  "andel_10_storste": 35.1,
+  "komp_under_1km": 715.0
+ },
+ "tol_5m": {
+  "noder": 132204,
+  "lose_ender": 14066,
+  "komponenter": 4303,
+  "storste_km": 10136,
+  "andel_storste": 18.7,
+  "andel_10_storste": 38.7,
+  "komp_under_1km": 661.0
+ },
+ "tol_20m": {
+  "noder": 120236,
+  "lose_ender": 12709,
+  "komponenter": 4098,
+  "storste_km": 11539,
+  "andel_storste": 21.3,
+  "andel_10_storste": 41.4,
+  "komp_under_1km": 572.0
+ },
+ "lose_ender_innen_5m_av_annen_linje": 740,
+ "segmenter_under_1m": 348
+}

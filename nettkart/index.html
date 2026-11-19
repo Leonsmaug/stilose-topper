@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stiløse topper</title>
+<meta name="description" content="Hvor langt er det fra Norges 2 997 topper over 1 000 moh. til nærmeste merkede fotrute? Prototype for IS-930.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="kart" role="region" aria-label="Kart"></div>
+
+<aside id="panel">
+  <button id="lukk" aria-label="Skjul panelet" title="Skjul panelet">×</button>
+  <h1>Stiløse topper</h1>
+  <p class="ingress">Hvor langt er det fra Norges <span data-n="topper">2 997</span> topper over 1 000 moh. til nærmeste
+    fotrute i Turrutebasen, og hvor lang tid tar det å gå dit fra bilvei?</p>
+
+  <div class="tall">
+    <div><b data-n="andel_innen_1km">19 %</b><span>har fotrute innen 1 km i luftlinje</span></div>
+    <div><b data-n="jotunheimen_innen_3t">44 %</b><span>av toppene i Jotunheimen nås innen 3 timer fra vei</span></div>
+  </div>
+
+  <h2>Kartlag</h2>
+  <label><input type="checkbox" data-lag="topper" checked> Topper etter avstand til fotrute</label>
+  <label><input type="checkbox" data-lag="gangtid" checked> Gangtid fra bilvei (Jotunheimen)</label>
+  <label><input type="checkbox" data-lag="fotrute" checked> Fotruter (Jotunheimen)</label>
+  <label><input type="checkbox" data-lag="trase" checked> Trasé-forslag (illustrasjon)</label>
+
+  <h2>Avstand fra topp til nærmeste fotrute</h2>
+  <ul class="tegn" id="tegn-avstand"></ul>
+  <ul class="tegn"><li><i class="sirkel flagg"></i>Usikker posisjon (avvik over 200 m mot SSR eller høydemodell)</li></ul>
+
+  <h2>Gangtid fra nærmeste bilvei</h2>
+  <ul class="tegn rad" id="tegn-gangtid"></ul>
+  <ul class="tegn"><li><i class="strek trase"></i>Trasé-forslag: minste-kostnadsvei fra rutenettet</li>
+    <li><i class="strek rute"></i>Fotrute i Turrutebasen</li></ul>
+
+  <details class="ansvar" open>
+    <summary>Dette er ikke en turplanlegger</summary>
+    <p>«Uten merket rute» sier bare at Turrutebasen ikke har en fotrute nær toppen. Det sier ingenting om at
+      toppen er lett, trygg eller lovlig å gå til. Gangtiden er regnet med Toblers formel på en høydemodell og
+      tar ikke hensyn til bre, skred, vær eller klatring. Modellen er for rask i slakt terreng og for treg i
+      bratt alpint terreng. Trasé-forslagene viser metoden og er ikke vurdert for vern, eierforhold eller fare.</p>
+  </details>
+
+  <details>
+    <summary>Metode og kilder</summary>
+    <p>Avstand i luftlinje fra toppunkt til nærmeste fotrute (EPSG:25833). Gangtid på 20 m rutenett fra
+      Kartverkets DTM 10: sti-fart på fotrute, 0,6 × Tobler utenfor sti, vann sperret, start på veier åpne
+      for bil (Overture, filtrert). Prosjektoppgave i IS-930, UiA, høsten 2026.</p>
+    <p class="kilder">Fotruter: Turrutebasen, Kartverket (CC BY 4.0) · Høyde: DTM 10, Kartverket (CC BY 4.0) ·
+      Veier og vann: Overture Maps Foundation (ODbL) · Bre: Breatlas, NVE (NLOD) · Bakgrunnskart: © Kartverket</p>
+  </details>
+</aside>
+<button id="vis" aria-label="Vis panelet" hidden>☰ Stiløse topper</button>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
