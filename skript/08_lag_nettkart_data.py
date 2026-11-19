@@ -2,8 +2,8 @@
 
 Skriver til nettkart/data/ (EPSG:4326, koordinater med 5 desimaler ≈ 1 m):
 - topper.geojson: alle 2 997 topper med avstand til fotrute, fylke, posisjonsflagg og gangtid (Jotunheimen)
-- gangtid.png + gangtid.json: gangtidsbånd 1–5 t for Jotunheimen som fargebilde i Web Mercator (80 m i Mercator, ca. 38 m på bakken),
-  med hjørnekoordinater til MapLibre sin image-kilde. Som GeoJSON ble båndene 16 MB.
+- gangtid.png + gangtid.json: gangtidsbånd 1–5 t for Jotunheimen som fargebilde i UTM 33 (40 m),
+  med utstrekning til OpenLayers sin bildekilde. Som GeoJSON ble båndene 16 MB.
 - trase.geojson: de fem trasé-forslagene
 - fotrute_jotunheimen.geojson: fotruter i utsnittet, forenklet til 10 m
 - nokkeltall.json: tallene som vises i panelet
@@ -41,25 +41,32 @@ FARGER = [(11, 61, 46), (47, 122, 74), (127, 176, 105), (230, 194, 41), (224, 12
 
 
 def lag_gangtid_bilde() -> None:
-    """Gangtidsflaten klassifisert i bånd og reprojisert til EPSG:3857, lagret som PNG med palett."""
+    """Gangtidsflaten klassifisert i bånd og lagret som PNG med palett, i UTM 33 som rutenettet.
+
+    Kartet er i EPSG:25833, så bildet trenger ingen omprojisering. 20 m-cellene slås sammen 2×2
+    med minste verdi (40 m), slik at bildet holder seg under 1 MB.
+    """
     import numpy as np
     import rasterio
     from PIL import Image
-    from rasterio.warp import Resampling, calculate_default_transform, reproject, transform_bounds
 
     with rasterio.open(J / "gangtid_20m.tif") as src:
-        tr, w, h = calculate_default_transform(src.crs, "EPSG:3857", src.width, src.height, *src.bounds,
-                                               resolution=80)
-        dst = np.full((h, w), np.nan, dtype="float32")
-        reproject(rasterio.band(src, 1), dst, dst_transform=tr, dst_crs="EPSG:3857", resampling=Resampling.min)
-    klasse = np.digitize(np.nan_to_num(dst, nan=-1), [0, 1, 2, 3, 4, 5])  # 0 = ingen data
-    pal = [0, 0, 0] + [v for f in FARGER for v in f]
+        a = src.read(1).astype("float32")
+        if src.nodata is not None:
+            a[a == src.nodata] = np.nan
+        tr = src.transform
+    f = 2
+    h, w = a.shape[0] // f, a.shape[1] // f
+    a = np.fmin.reduce(np.fmin.reduce(a[: h * f, : w * f].reshape(h, f, w, f), axis=3), axis=1)
+    klasse = np.digitize(np.nan_to_num(a, nan=-1), [0, 1, 2, 3, 4, 5])  # 0 = ingen data
+    pal = [0, 0, 0] + [v for c in FARGER for v in c]
     img = Image.fromarray(klasse.astype("uint8"), mode="P")
     img.putpalette(pal + [0] * (768 - len(pal)))
     img.save(UT / "gangtid.png", optimize=True, transparency=0)
-    v, s_, o, n = transform_bounds("EPSG:3857", "EPSG:4326", tr.c, tr.f + tr.e * h, tr.c + tr.a * w, tr.f)
-    (UT / "gangtid.json").write_text(json.dumps({"hjorner": [[v, n], [o, n], [o, s_], [v, s_]]}), encoding="utf-8")
-    print(f"gangtid.png: {w}×{h}, {(UT / 'gangtid.png').stat().st_size / 1e6:.1f} MB")
+    v, n = tr.c, tr.f
+    o, s_ = v + tr.a * w * f, n + tr.e * h * f
+    (UT / "gangtid.json").write_text(json.dumps({"epsg": 25833, "utstrekning": [v, s_, o, n]}), encoding="utf-8")
+    print(f"gangtid.png: {w}×{h}, {(UT / 'gangtid.png').stat().st_size / 1e6:.1f} MB, utstrekning {[v, s_, o, n]}")
 
 
 def main() -> None:

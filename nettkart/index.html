@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stiløse topper</title>
 <meta name="description" content="Hvor langt er det fra Norges 2 997 topper over 1 000 moh. til nærmeste merkede fotrute? Prototype for IS-930.">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/ol/ol.css">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
@@ -49,14 +49,16 @@
     <summary>Metode og kilder</summary>
     <p>Avstand i luftlinje fra toppunkt til nærmeste fotrute (EPSG:25833). Gangtid på 20 m rutenett fra
       Kartverkets DTM 10: sti-fart på fotrute, 0,6 × Tobler utenfor sti, vann sperret, start på veier åpne
-      for bil (Overture, filtrert). Prosjektoppgave i IS-930, UiA, høsten 2026.</p>
+      for bil (Overture, filtrert). Kartet er i EUREF89 UTM 33 (EPSG:25833), samme projeksjon som analysen,
+      så areal og form er nær riktig i hele landet. Prosjektoppgave i IS-930, UiA, høsten 2026.</p>
     <p class="kilder">Fotruter: Turrutebasen, Kartverket (CC BY 4.0) · Høyde: DTM 10, Kartverket (CC BY 4.0) ·
       Veier og vann: Overture Maps Foundation (ODbL) · Bre: Breatlas, NVE (NLOD) · Bakgrunnskart: © Kartverket</p>
   </details>
 </aside>
 <button id="vis" aria-label="Vis panelet" hidden>☰ Stiløse topper</button>
 
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="vendor/proj4/proj4.js"></script>
+<script src="vendor/ol/ol.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
