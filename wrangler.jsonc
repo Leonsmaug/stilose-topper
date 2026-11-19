@@ -1,0 +1,12 @@
+// Oppsett for Cloudflare. Nettkartet er bare statiske filer i nettkart/,
+// så Workeren trenger ingen egen kode: Cloudflare serverer filene direkte.
+{
+  "name": "stilose-topper",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./nettkart"
+  },
+  // Cloudflare bygger en forhåndsvisning for hver pull request med «wrangler preview».
+  // Den kommandoen krever denne blokken, selv om den er tom.
+  "previews": {}
+}
