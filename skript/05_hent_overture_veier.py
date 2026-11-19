@@ -1,4 +1,4 @@
-"""Steg 5: veisegmenter og vann fra Overture Maps for Jotunheimen-utsnittet.
+"""Steg 5: veisegmenter og vann fra Overture Maps for analyseområdet (OMRADE, se omrader.py).
 
 Henter transportation/segment (veier) og base/water (innsjøer, elver som flater), som brukes som
 sperre i gangtidsflaten (DTM-et er flatt over vann, så uten vannmaske ville man «gått» over Gjende).
@@ -8,8 +8,9 @@ der bbox-statistikken overlapper utsnittet. Det er hele poenget med skybaserte f
 vi leser noen titalls MB av en 70 GB stor tabell.
 
 Overture-katalogen (stac.overturemaps.org) er sperret i sandkassen, så releasen settes her.
-Kjør: AWS_CA_BUNDLE=/root/.ccr/ca-bundle.crt python 05_hent_overture_veier.py
-Skriver data/jotunheimen/overture_vei.parquet og overture_vann.parquet (EPSG:25833).
+Kjør: OMRADE=setesdal AWS_CA_BUNDLE=/root/.ccr/ca-bundle.crt python 05_hent_overture_veier.py
+Skriver data/<område>/overture_vei.parquet, overture_vann.parquet og nve_bre.parquet (EPSG:25833).
+Breflatene kommer fra NVE Breatlas (kart.nve.no), ikke Overture.
 """
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -22,14 +23,18 @@ import pyarrow.parquet as pq
 import s3fs
 import shapely
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # omrader.py (også med python -I)
+import omrader  # noqa: E402
+
 RELEASE = "2026-11-18.0"
-BBOX = (6.43, 60.75, 9.82, 62.41)  # lon/lat, Jotunheimen-utsnittet (E 56–219 km, N 6763–6931 km i UTM 33)
+BBOX = omrader.bbox_lonlat()  # lon/lat-rektangel rundt rutenettet
 TYPER = {
     "segment": ("transportation", ["id", "geometry", "bbox", "subtype", "class", "subclass", "names",
                                    "access_restrictions", "road_surface"], "overture_vei.parquet"),
     "water": ("base", ["id", "geometry", "bbox", "subtype", "class", "names"], "overture_vann.parquet"),
 }
-UTMAPPE = Path(__file__).resolve().parents[1] / "data" / "jotunheimen"
+UTMAPPE = omrader.MAPPE
+UTMAPPE.mkdir(parents=True, exist_ok=True)
 
 fs = s3fs.S3FileSystem(anon=True, client_kwargs={"region_name": "us-west-2"})
 
@@ -95,9 +100,34 @@ def hent(typ: str) -> None:
     print(f"{len(geo)} objekter skrevet til {UTMAPPE / filnavn}")
 
 
+def hent_bre() -> None:
+    """Breflater fra NVE Breatlas (2018–2019) i rutenettet, som sperre i trasé-forslagene (steg 7)."""
+    import json
+    import urllib.parse
+    import urllib.request
+
+    v, s, o, n = omrader.BOUNDS
+    flater, offset = [], 0
+    while True:
+        q = urllib.parse.urlencode({
+            "where": "1=1", "geometry": f"{v},{s},{o},{n}", "geometryType": "esriGeometryEnvelope",
+            "inSR": 25833, "outSR": 25833, "spatialRel": "esriSpatialRelIntersects", "outFields": "*",
+            "f": "geojson", "resultOffset": offset, "resultRecordCount": 1000})
+        url = "https://kart.nve.no/enterprise/rest/services/Bre2/FeatureServer/9/query?" + q
+        with urllib.request.urlopen(url, timeout=120) as r:
+            d = json.load(r)
+        flater += d["features"]
+        if len(d["features"]) < 1000:
+            break
+        offset += 1000
+    bre = gpd.GeoDataFrame.from_features(flater, crs=25833) if flater else gpd.GeoDataFrame(geometry=[], crs=25833)
+    bre.to_parquet(UTMAPPE / "nve_bre.parquet")
+    print(f"{len(bre)} breflater, {bre.area.sum() / 1e6:.0f} km², skrevet til {UTMAPPE / 'nve_bre.parquet'}")
+
+
 def main() -> None:
-    for typ in sys.argv[1:] or list(TYPER):
-        hent(typ)
+    for typ in sys.argv[1:] or [*TYPER, "bre"]:
+        hent_bre() if typ == "bre" else hent(typ)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+gruppe,fid,navn,hoyde,kommune,fasit_avstand_km,fasit_merket_innen_1km,fasit_gangtid_t
+Lom,90,Kniven,2133,Lom,4.6,nei,3.6
+Lom,115,Kvitingskjølen,2064,Lom,6.3,nei,4.4
+Lom,1793,Mjefjellsknubban,1247,Lom,0.7,ja,1.3
+Lom,99,Nørdre Bukkehøe,2100,Lom,3.8,nei,4.4
+Lom,128,Spiterhøe,2033,Lom,2.1,nei,4.1
+Lom,23,Store Tverråtinden,2309,Lom,2.4,nei,3.8
+Lom,159,Svarttinden,1936,Lom,4.6,nei,3.8
+Lom,127,Søre Smørstabbtindan,2033,Lom,2.1,nei,3.6
+Lom,53,Vestre Skardstinden,2221,Lom,3.1,nei,5.3
+Lom,117,Ymelsfjellet,2060,Lom,4.6,nei,4.2
+Valle og Bykle,1557,Beinleinuten,1303,Valle,2.8,nei,3.5
+Valle og Bykle,2544,Den svarte nuten,1083,Valle,0.6,ja,4.1
+Valle og Bykle,1951,"Glitbjørgsnutane, øystre",1210,Bykle,1.9,nei,1.7
+Valle og Bykle,2149,Hyttenuten,1163,Bykle,1.5,nei,1.7
+Valle og Bykle,2978,Maurliristi,1002,Bykle,3.6,nei,0.5
+Valle og Bykle,2279,Nuten,1136,Valle,0.3,ja,5.6
+Valle og Bykle,2413,Riskefjell,1113,Valle,2.2,nei,1.8
+Valle og Bykle,2244,Skarveheii,1142,Valle,1.9,nei,1.8
+Valle og Bykle,1929,Skrenuten,1215,Bykle,0.4,ja,2.3
+Valle og Bykle,1202,Urevassnutane,1389,Bykle,7.5,nei,2.4

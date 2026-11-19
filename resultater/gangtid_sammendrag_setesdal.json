@@ -1,0 +1,172 @@
+{
+  "omrade": "Setesdalsheiene",
+  "celle_m": 20.0,
+  "bounds_utm33": [
+    -20000,
+    6505000,
+    125000,
+    6675000
+  ],
+  "startceller": 692598,
+  "veier_km_bil": 18380,
+  "veier_km_alle_overture": 34809,
+  "topper_kjerne": 170,
+  "andel_innen_t": {
+    "1": 0.1176,
+    "2": 0.3059,
+    "3": 0.5941,
+    "4": 0.7706,
+    "5": 0.9
+  },
+  "median_t": 2.58,
+  "maks_t": 7.43,
+  "uten_verdi": 0,
+  "per_kommune": [
+    {
+      "kommune": "Bygland",
+      "antall": 4,
+      "median": 3.4200000762939453,
+      "innen_3t": 0.25
+    },
+    {
+      "kommune": "Bykle",
+      "antall": 28,
+      "median": 2.200000047683716,
+      "innen_3t": 0.6399999856948853
+    },
+    {
+      "kommune": "Etne",
+      "antall": 4,
+      "median": 3.2699999809265137,
+      "innen_3t": 0.5
+    },
+    {
+      "kommune": "Fyresdal",
+      "antall": 5,
+      "median": 1.909999966621399,
+      "innen_3t": 0.800000011920929
+    },
+    {
+      "kommune": "Gjesdal",
+      "antall": 3,
+      "median": 2.819999933242798,
+      "innen_3t": 0.6700000166893005
+    },
+    {
+      "kommune": "Hjelmeland",
+      "antall": 9,
+      "median": 2.8499999046325684,
+      "innen_3t": 0.5600000023841858
+    },
+    {
+      "kommune": "Sandnes",
+      "antall": 12,
+      "median": 2.380000114440918,
+      "innen_3t": 0.6700000166893005
+    },
+    {
+      "kommune": "Sauda",
+      "antall": 7,
+      "median": 3.7100000381469727,
+      "innen_3t": 0.4300000071525574
+    },
+    {
+      "kommune": "Sirdal",
+      "antall": 14,
+      "median": 2.490000009536743,
+      "innen_3t": 0.7099999785423279
+    },
+    {
+      "kommune": "Suldal",
+      "antall": 16,
+      "median": 3.0799999237060547,
+      "innen_3t": 0.5
+    },
+    {
+      "kommune": "Tokke",
+      "antall": 7,
+      "median": 3.4000000953674316,
+      "innen_3t": 0.28999999165534973
+    },
+    {
+      "kommune": "Ullensvang",
+      "antall": 3,
+      "median": 2.630000114440918,
+      "innen_3t": 1.0
+    },
+    {
+      "kommune": "Valle",
+      "antall": 29,
+      "median": 3.200000047683716,
+      "innen_3t": 0.44999998807907104
+    },
+    {
+      "kommune": "Vinje",
+      "antall": 29,
+      "median": 2.4800000190734863,
+      "innen_3t": 0.7599999904632568
+    }
+  ],
+  "lengst_unna": [
+    {
+      "navn": "Rjuvbrokkon",
+      "hoyde": 1289,
+      "kommune": "Valle",
+      "gangtid_t": 7.429999828338623
+    },
+    {
+      "navn": "Sandbankane",
+      "hoyde": 1264,
+      "kommune": "Bykle",
+      "gangtid_t": 7.360000133514404
+    },
+    {
+      "navn": "Urdalsknuten",
+      "hoyde": 1434,
+      "kommune": "Sirdal",
+      "gangtid_t": 7.039999961853027
+    },
+    {
+      "navn": "Hytteknutane",
+      "hoyde": 1139,
+      "kommune": "Valle",
+      "gangtid_t": 6.420000076293945
+    },
+    {
+      "navn": "Tangevadsheii",
+      "hoyde": 1190,
+      "kommune": "Valle",
+      "gangtid_t": 6.380000114440918
+    },
+    {
+      "navn": "Svodhellerheia",
+      "hoyde": 1206,
+      "kommune": "Sandnes",
+      "gangtid_t": 5.829999923706055
+    },
+    {
+      "navn": "Skora",
+      "hoyde": 1147,
+      "kommune": "Sandnes",
+      "gangtid_t": 5.809999942779541
+    },
+    {
+      "navn": "Nuten",
+      "hoyde": 1136,
+      "kommune": "Valle",
+      "gangtid_t": 5.579999923706055
+    },
+    {
+      "navn": "Kolsvassfjellet",
+      "hoyde": 1237,
+      "kommune": "Valle",
+      "gangtid_t": 5.570000171661377
+    },
+    {
+      "navn": "Storådalsbrotet",
+      "hoyde": 1097,
+      "kommune": "Hjelmeland",
+      "gangtid_t": 5.409999847412109
+    }
+  ]
+}
