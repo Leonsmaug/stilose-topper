@@ -45,7 +45,7 @@ const NORGE = [-90000, 6430000, 1130000, 7970000];
 
 // Bakgrunnskart. Kartverkets cache har ferdige fliser i UTM 33. De andre finnes bare i Web Mercator
 // (EPSG:3857) og omprojiseres av OpenLayers i nettleseren. OpenFreeMap og andre vektorfliser kan ikke
-// omprojiseres i OpenLayers, derfor brukes rasterfliser fra CARTO og OpenTopoMap som moderne alternativ.
+// omprojiseres i OpenLayers, derfor er OpenTopoMap (raster) eneste alternativ til Kartverket.
 const KV_RUTENETT = new ol.tilegrid.TileGrid({
   extent: UTSTREKNING, origin: [-2500000, 9045984], tileSize: 256,
   resolutions: Array.from({ length: 18 }, (_, z) => 21664 / 2 ** z),
@@ -60,15 +60,9 @@ const mercator = (url, attr, maxZoom = 19) => new ol.source.XYZ({ url, crossOrig
 const BAKGRUNNER = [
   { id: "graa", navn: "Kartverket gråtone", farge: "linear-gradient(135deg,#eee,#bbb)", kilde: () => kartverket("topograatone") },
   { id: "topo", navn: "Kartverket topo", farge: "linear-gradient(135deg,#f3efe3,#b9d39c 60%,#9cc3e6)", kilde: () => kartverket("topo") },
-  { id: "opentopo", navn: "OpenTopoMap", farge: "linear-gradient(135deg,#e9e3c9,#a8c48a 55%,#c29a6b)",
+  { id: "opentopo", navn: "OpenTopo\u00adMap", farge: "linear-gradient(135deg,#e9e3c9,#a8c48a 55%,#c29a6b)",
     kilde: () => mercator("https://tile.opentopomap.org/{z}/{x}/{y}.png",
       `${OSM_ATTR}, SRTM · stil © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC BY-SA)`, 17) },
-  { id: "lys", navn: "CARTO lys", farge: "linear-gradient(135deg,#fafafa,#e3e6ea)",
-    kilde: () => mercator("https://{a-d}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-      `${OSM_ATTR} · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>`) },
-  { id: "mork", navn: "CARTO mørk", farge: "linear-gradient(135deg,#2b2f36,#121417)",
-    kilde: () => mercator("https://{a-d}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
-      `${OSM_ATTR} · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>`) },
   { id: "ingen", navn: "Ingen", farge: "repeating-linear-gradient(45deg,var(--flate) 0 6px,var(--bg) 6px 12px)", kilde: () => null },
 ];
 const bakgrunn = new ol.layer.Tile({ opacity: 0.9 });
