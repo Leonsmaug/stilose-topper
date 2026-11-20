@@ -79,8 +79,7 @@ def main() -> None:
     omrader = [o for o in OMRADER if (DATA / o / "gangtid_sammendrag.json").exists()]
     topper = gpd.read_parquet(DATA / "topper_4326.parquet")[["fid", "navn", "hoyde", "geometry"]]
     avst = pd.read_parquet(DATA / "topp_avstand.parquet", columns=["fid", "alle_m", "fylke"])
-    kontroll = pd.read_parquet(DATA / "toppkontroll.parquet",
-                               columns=["fid", "avvik_dem_m", "avvik_ssr_m", "flagg_ssr", "dem_maks", "dem_i_punkt"])
+    kontroll = pd.read_parquet(DATA / "toppkontroll.parquet", columns=["fid", "flytting_m", "flagg"])
     # Gangtid fra hvert område, bare for topper i områdets kjerne (omrader.py)
     gang = pd.concat([
         pd.read_parquet(DATA / o / "topper_gangtid.parquet", columns=["fid", "gangtid_t", "i_kjerne"])
@@ -89,16 +88,10 @@ def main() -> None:
     t = topper.merge(avst, on="fid").merge(kontroll, on="fid", how="left").merge(gang, on="fid", how="left")
     t["avstand_m"] = t["alle_m"].round().astype(int)
     t["gangtid_t"] = t["gangtid_t"].round(1)
-    # Flagg i kartet: avvik mot SSR over 200 m, eller et tydelig høyere punkt i høydemodellen 200–280 m unna.
-    # Når terrenget stiger helt ut til 300 m-kanten, er punktet en skulder på et større fjell, ikke en
-    # feilplassert topp. De 249 tilfellene telles i kvalitetsrapporten, men flagges ikke i kartet.
-    dem_ekte = (t["avvik_dem_m"].between(200, 280, inclusive="neither")
-                & ((t["dem_maks"] - t["dem_i_punkt"]) > 20))
-    t["flagg"] = (dem_ekte.fillna(False) | t["flagg_ssr"].fillna(False)).astype(int)
-    t["avvik_dem_m"] = t["avvik_dem_m"].round()
-    t["avvik_ssr_m"] = t["avvik_ssr_m"].round()
-    t = t[["fid", "navn", "hoyde", "fylke", "avstand_m", "gangtid_t", "omrade", "flagg", "avvik_dem_m",
-           "avvik_ssr_m", "geometry"]]
+    # Flagg i kartet: toppunktet i høydemodellen ligger mer enn 200 m fra navnepunktet i SSR (steg 0c)
+    t["flagg"] = t["flagg"].fillna(0).astype(int)
+    t = t[["fid", "navn", "hoyde", "fylke", "avstand_m", "gangtid_t", "omrade", "flagg", "flytting_m",
+           "geometry"]]
     skriv(t, "topper.geojson")
 
     trase, omr_info = [], []

@@ -16,29 +16,29 @@ først, og så toppene. Før svarene inn i `svar.csv`. Fasiten står i `fasit.cs
 
 ### Lom
 
-- Kniven (2133 moh., Lom kommune)
-- Kvitingskjølen (2064 moh., Lom kommune)
-- Mjefjellsknubban (1247 moh., Lom kommune)
-- Nørdre Bukkehøe (2100 moh., Lom kommune)
-- Spiterhøe (2033 moh., Lom kommune)
-- Store Tverråtinden (2309 moh., Lom kommune)
-- Svarttinden (1936 moh., Lom kommune)
-- Søre Smørstabbtindan (2033 moh., Lom kommune)
-- Vestre Skardstinden (2221 moh., Lom kommune)
-- Ymelsfjellet (2060 moh., Lom kommune)
+- Austre Memurutinden (2295 moh., Lom kommune)
+- Blåhøe (1437 moh., Lom kommune)
+- Hesthøi (2019 moh., Lom kommune)
+- Kalven (2017 moh., Lom kommune)
+- Rundhøe (1820 moh., Lom kommune)
+- Skarddalstinden (2087 moh., Lom kommune)
+- Steinbukampen (1989 moh., Lom kommune)
+- Storhøe (1774 moh., Lom kommune)
+- Veslfjellet (1095 moh., Lom kommune)
+- Veslivilen (1831 moh., Lom kommune)
 
 ### Valle og Bykle
 
-- Beinleinuten (1303 moh., Valle kommune)
-- Den svarte nuten (1083 moh., Valle kommune)
-- Glitbjørgsnutane, øystre (1210 moh., Bykle kommune)
-- Hyttenuten (1163 moh., Bykle kommune)
-- Maurliristi (1002 moh., Bykle kommune)
-- Nuten (1136 moh., Valle kommune)
-- Riskefjell (1113 moh., Valle kommune)
-- Skarveheii (1142 moh., Valle kommune)
-- Skrenuten (1215 moh., Bykle kommune)
-- Urevassnutane (1389 moh., Bykle kommune)
+- Buktenuten (1387 moh., Bykle kommune)
+- Gyvassfjellet (1205 moh., Bykle kommune)
+- Hallvorsnuten (1028 moh., Valle kommune)
+- Nyestøylfjødd (1133 moh., Valle kommune)
+- Raudrokknuten (1104 moh., Bykle kommune)
+- Rundeberget (1183 moh., Bykle kommune)
+- Skargjevassnuten (1293 moh., Bykle kommune)
+- Smalevasseggi (1257 moh., Bykle kommune)
+- Valefjell (1162 moh., Valle kommune)
+- Vermålsåsen (1024 moh., Valle kommune)
 
 ## Slik vurderes svarene
 

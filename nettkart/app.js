@@ -122,7 +122,7 @@ const fargeFor = (m) => AVSTAND.find(([grense]) => m < grense)[1];
 const radius = (res) => (res > 1500 ? 2.5 : res > 400 ? 3.5 : res > 100 ? 5 : res > 30 ? 7 : 9);
 const stilBuffer = new Map();
 function toppStil(f, res) {
-  const flagg = Number(f.get("flagg")) === 1;
+  const flagg = Number(f.get("flagg")) === 1 && res < 400; // ringene skjules i oversikten (for mange)
   const r = radius(res);
   const farge = fargeFor(f.get("avstand_m"));
   const nokkel = `${farge}|${r}|${flagg}`;
@@ -366,9 +366,9 @@ function toppHtml(p) {
   const gang = harVerdi(p.gangtid_t)
     ? `<div>Gangtid fra bilvei: <b>${esc(tall(p.gangtid_t, 1))} t</b> (modell, ${esc(p.omrade)})</div>` : "";
   const flagg = Number(p.flagg) === 1
-    ? `<div class="merk">Usikker posisjon: ${esc(tall(p.avvik_dem_m))} m til høyeste punkt i høydemodellen,
-       ${esc(tall(p.avvik_ssr_m))} m til stedsnavnet i SSR.</div>` : "";
-  return `<h3>${esc(p.navn)}</h3><div>${esc(tall(p.hoyde))} moh. · ${esc(p.fylke)}</div>
+    ? `<div class="merk">Usikker posisjon: toppunktet i høydemodellen ligger ${esc(tall(p.flytting_m))} m
+       fra navnet i SSR. Navnet kan gjelde en annen topp.</div>` : "";
+  return `<h3>${esc(p.navn)}</h3><div>${esc(tall(p.hoyde))} moh. (høydemodell) · ${esc(p.fylke)}</div>
     <div>Nærmeste fotrute: <b>${esc(tall(p.avstand_m / 1000, 1))} km</b> i luftlinje</div>${gang}${flagg}
     <p class="svak">Klikk ved siden av toppen for punktinfo (eiendom, adresse, koordinater).</p>`;
 }
