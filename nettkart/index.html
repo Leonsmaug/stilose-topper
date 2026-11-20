@@ -18,31 +18,42 @@
     fotrute i Turrutebasen, og hvor lang tid tar det å gå dit fra bilvei?</p>
 
   <div class="tall">
-    <div><b data-n="andel_innen_1km">19 %</b><span>har fotrute innen 1 km i luftlinje</span></div>
-    <div><b data-n="jotunheimen_innen_3t">44 %</b><span>av toppene i Jotunheimen nås innen 3 timer fra vei</span></div>
+    <div class="hel"><b data-n="andel_innen_1km">19 %</b><span>av alle toppene har fotrute innen 1 km i luftlinje</span></div>
   </div>
+  <h2>Gangtid i to fjellområder</h2>
+  <div class="tall" id="omrader"></div>
 
   <h2>Kartlag</h2>
   <label><input type="checkbox" data-lag="topper" checked> Topper etter avstand til fotrute</label>
-  <label><input type="checkbox" data-lag="gangtid" checked> Gangtid fra bilvei (Jotunheimen)</label>
-  <label><input type="checkbox" data-lag="fotrute" checked> Fotruter (Jotunheimen)</label>
+  <label><input type="checkbox" data-lag="gangtid" checked> Gangtid fra bilvei (Jotunheimen og Setesdalsheiene)</label>
+  <label><input type="checkbox" data-lag="fotrute" checked> Fotruter (hele Turrutebasen)</label>
   <label><input type="checkbox" data-lag="trase" checked> Trasé-forslag (illustrasjon)</label>
+  <label><input type="checkbox" data-lag="tetthet"> Fotrutetetthet per kommune</label>
 
   <h2>Avstand fra topp til nærmeste fotrute</h2>
   <ul class="tegn" id="tegn-avstand"></ul>
   <ul class="tegn"><li><i class="sirkel flagg"></i>Usikker posisjon (avvik over 200 m mot SSR eller høydemodell)</li></ul>
 
+  <h2>Fotrutetetthet (km per 100 km²)</h2>
+  <ul class="tegn rad" id="tegn-tetthet"></ul>
+  <p class="svak">Km fotrute i Turrutebasen per 100 km² landareal i kommunen. Normalisert, så store og små
+    kommuner kan sammenlignes.</p>
+
   <h2>Gangtid fra nærmeste bilvei</h2>
   <ul class="tegn rad" id="tegn-gangtid"></ul>
   <ul class="tegn"><li><i class="strek trase"></i>Trasé-forslag: minste-kostnadsvei fra rutenettet</li>
-    <li><i class="strek rute"></i>Fotrute i Turrutebasen</li></ul>
+    <li><i class="strek rute"></i>Merket fotrute i Turrutebasen</li>
+    <li><i class="strek rute umerket"></i>Umerket fotrute</li></ul>
+  <p class="svak">Klikk i kartet for punktinfo: høyde, kommune, matrikkelnummer, nærmeste adresse,
+    stedsnavn og koordinater i UTM 33, UTM 32, WGS 84 og Web Mercator.</p>
 
   <details class="ansvar" open>
     <summary>Dette er ikke en turplanlegger</summary>
     <p>«Uten merket rute» sier bare at Turrutebasen ikke har en fotrute nær toppen. Det sier ingenting om at
       toppen er lett, trygg eller lovlig å gå til. Gangtiden er regnet med Toblers formel på en høydemodell og
       tar ikke hensyn til bre, skred, vær eller klatring. Modellen er for rask i slakt terreng og for treg i
-      bratt alpint terreng. Trasé-forslagene viser metoden og er ikke vurdert for vern, eierforhold eller fare.</p>
+      bratt alpint terreng. Trasé-forslagene viser metoden og er ikke vurdert for vern, villrein, eierforhold eller fare.
+      Setesdalsheiene er et nasjonalt villreinområde, der nye stier er en reell konflikt.</p>
   </details>
 
   <details>
@@ -52,7 +63,8 @@
       for bil (Overture, filtrert). Kartet er i EUREF89 UTM 33 (EPSG:25833), samme projeksjon som analysen,
       så areal og form er nær riktig i hele landet. Prosjektoppgave i IS-930, UiA, høsten 2026.</p>
     <p class="kilder">Fotruter: Turrutebasen, Kartverket (CC BY 4.0) · Høyde: DTM 10, Kartverket (CC BY 4.0) ·
-      Veier og vann: Overture Maps Foundation (ODbL) · Bre: Breatlas, NVE (NLOD) · Bakgrunnskart: © Kartverket</p>
+      Veier og vann: Overture Maps Foundation (ODbL) · Bre: Breatlas, NVE (NLOD) · Kommunegrenser: Overture Maps Foundation (ODbL) ·
+      Punktinfo: Kartverkets API-er på ws.geonorge.no · Bakgrunnskart: © Kartverket</p>
   </details>
 </aside>
 <button id="vis" aria-label="Vis panelet" hidden>☰ Stiløse topper</button>

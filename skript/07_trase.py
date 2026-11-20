@@ -1,6 +1,6 @@
 """Steg 7: forslag til trasé for nye stier i Jotunheimen (beslutning Q20, lokaliseringsdelen).
 
-For hver topp i de seks kommunene med gangtid over 3 timer:
+For hver topp i kjerneområdet (omrader.py) med gangtid over 3 timer:
 1. Minste-kostnadsvei *fra toppen* ut til alle celler med fotrute innenfor ±8 km, med kostnad som for
    en ny, merket sti: Tobler-fart uten terrengfaktor (sti-fart). Sperret: bre (NVE Breatlas),
    helning over 35° og vann. Innenfor 60 m fra toppunktet er bratt terreng tillatt (spisse tinder).
@@ -12,7 +12,7 @@ De fem toppene med størst gevinst, minst 3 km fra hverandre, blir forslag.
 Forslagene illustrerer metoden. De er ikke vurdert for skredfare, vern, eierforhold eller slitasje.
 
 Kjør: python 07_trase.py <mappe med DTM 10-fliser>
-Skriver data/jotunheimen/trase_kandidater.parquet og trase_forslag.geojson (EPSG:4326).
+Skriver data/<område>/trase_kandidater.parquet og trase_forslag.geojson (EPSG:4326).
 """
 import importlib.util
 import json
@@ -28,7 +28,7 @@ from shapely.geometry import LineString
 from skimage.graph import MCP_Geometric
 
 HER = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("gangtid", HER / "06_gangtid_jotunheimen.py")
+spec = importlib.util.spec_from_file_location("gangtid", HER / "06_gangtid.py")
 g6 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g6)
 
@@ -67,7 +67,7 @@ def main() -> None:
     kost_ny = (3.6 / (6.0 * np.exp(-3.5 * (np.nan_to_num(S, nan=10) + 0.05)))).astype("float64")  # s/m, sti-fart
 
     topper = gpd.read_parquet(UT / "topper_gangtid.parquet")
-    kand = topper[topper["i_seks_kommuner"] & (topper["gangtid_t"] > 3)].copy()
+    kand = topper[topper["i_kjerne"] & (topper["gangtid_t"] > 3)].copy()
     v = int(VINDU_M / CELLE)
     rader = []
     for i, p in enumerate(kand.itertuples()):

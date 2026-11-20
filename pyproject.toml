@@ -1,0 +1,25 @@
+[project]
+name = "stilose-topper"
+version = "0.1.0"
+description = "IS-930: avstand og gangtid fra norske topper over 1 000 moh. til merket fotrute"
+requires-python = ">=3.12"
+# Skriptene i skript/ kjøres med `uv run skript/<navn>.py`. Versjonene er de som ble brukt 19.–20.11.2026.
+dependencies = [
+    "geopandas>=1.2",
+    "matplotlib>=3.11",
+    "networkx>=3.7",
+    "numpy>=2.5",
+    "pandas>=3.1",
+    "pillow>=13.0",
+    "pyarrow>=26.0",
+    "pyogrio>=0.13",
+    "pyproj>=3.8",
+    "rasterio>=1.5",
+    "s3fs>=2026.9",
+    "scikit-image>=0.26",
+    "scipy>=1.18",
+    "shapely>=2.2",
+]
+
+[tool.uv]
+package = false

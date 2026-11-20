@@ -1,13 +1,14 @@
 """Steg 8: data til nettkartet (statiske filer, beslutning Q18).
 
-Skriver til nettkart/data/ (EPSG:4326, koordinater med 5 desimaler ≈ 1 m):
-- topper.geojson: alle 2 997 topper med avstand til fotrute, fylke, posisjonsflagg og gangtid (Jotunheimen)
-- gangtid.png + gangtid.json: gangtidsbånd 1–5 t for Jotunheimen som fargebilde i UTM 33 (40 m),
-  med utstrekning til OpenLayers sin bildekilde. Som GeoJSON ble båndene 16 MB.
-- trase.geojson: de fem trasé-forslagene
-- fotrute_jotunheimen.geojson: fotruter i utsnittet, forenklet til 10 m
-- nokkeltall.json: tallene som vises i panelet
-Hver fil holdes under 25 MB (Cloudflare Pages), helst under 5 MB for rask lasting.
+Skriver til nettkart/data/:
+- topper.geojson (EPSG:4326, 5 desimaler ≈ 1 m): alle 2 997 topper med avstand til fotrute, fylke,
+  posisjonsflagg og modellert gangtid der toppen ligger i et analyseområde
+- gangtid_<område>.png: gangtidsbånd 1–5 t som fargebilde i UTM 33 (40 m), ett per område.
+  Som GeoJSON ble båndene 16 MB for Jotunheimen alene.
+- trase.geojson: trasé-forslagene i alle områdene
+- nokkeltall.json: tallene i panelet, med utstrekning og sammendrag per analyseområde
+Hele Turrutebasen lages som fliser i steg 9 (09_fotrute_fliser.py).
+Hver fil holdes under 25 MB (Cloudflare), helst under 5 MB for rask lasting.
 """
 import json
 from pathlib import Path
@@ -17,8 +18,8 @@ import pandas as pd
 
 ROT = Path(__file__).resolve().parents[1]
 DATA = ROT / "data"
-J = DATA / "jotunheimen"
 UT = ROT / "nettkart" / "data"
+OMRADER = {"jotunheimen": "Jotunheimen", "setesdal": "Setesdalsheiene"}  # se omrader.py
 
 
 def skriv(gdf: gpd.GeoDataFrame, navn: str) -> None:
@@ -40,7 +41,7 @@ def skriv(gdf: gpd.GeoDataFrame, navn: str) -> None:
 FARGER = [(11, 61, 46), (47, 122, 74), (127, 176, 105), (230, 194, 41), (224, 122, 47), (178, 58, 72)]
 
 
-def lag_gangtid_bilde() -> None:
+def lag_gangtid_bilde(omrade: str) -> list:
     """Gangtidsflaten klassifisert i bånd og lagret som PNG med palett, i UTM 33 som rutenettet.
 
     Kartet er i EPSG:25833, så bildet trenger ingen omprojisering. 20 m-cellene slås sammen 2×2
@@ -50,7 +51,7 @@ def lag_gangtid_bilde() -> None:
     import rasterio
     from PIL import Image
 
-    with rasterio.open(J / "gangtid_20m.tif") as src:
+    with rasterio.open(DATA / omrade / "gangtid_20m.tif") as src:
         a = src.read(1).astype("float32")
         if src.nodata is not None:
             a[a == src.nodata] = np.nan
@@ -62,24 +63,32 @@ def lag_gangtid_bilde() -> None:
     pal = [0, 0, 0] + [v for c in FARGER for v in c]
     img = Image.fromarray(klasse.astype("uint8"), mode="P")
     img.putpalette(pal + [0] * (768 - len(pal)))
-    img.save(UT / "gangtid.png", optimize=True, transparency=0)
+    navn = f"gangtid_{omrade}.png"
+    img.save(UT / navn, optimize=True, transparency=0)
     v, n = tr.c, tr.f
     o, s_ = v + tr.a * w * f, n + tr.e * h * f
-    (UT / "gangtid.json").write_text(json.dumps({"epsg": 25833, "utstrekning": [v, s_, o, n]}), encoding="utf-8")
-    print(f"gangtid.png: {w}×{h}, {(UT / 'gangtid.png').stat().st_size / 1e6:.1f} MB, utstrekning {[v, s_, o, n]}")
+    print(f"{navn}: {w}×{h}, {(UT / navn).stat().st_size / 1e6:.1f} MB, utstrekning {[v, s_, o, n]}")
+    return [v, s_, o, n]
 
 
 def main() -> None:
     UT.mkdir(parents=True, exist_ok=True)
+    for gammel in ["gangtid.png", "gangtid.json", "fotrute_jotunheimen.geojson"]:
+        (UT / gammel).unlink(missing_ok=True)
 
+    omrader = [o for o in OMRADER if (DATA / o / "gangtid_sammendrag.json").exists()]
     topper = gpd.read_parquet(DATA / "topper_4326.parquet")[["fid", "navn", "hoyde", "geometry"]]
     avst = pd.read_parquet(DATA / "topp_avstand.parquet", columns=["fid", "alle_m", "fylke"])
     kontroll = pd.read_parquet(DATA / "toppkontroll.parquet",
                                columns=["fid", "avvik_dem_m", "avvik_ssr_m", "flagg_ssr", "dem_maks", "dem_i_punkt"])
-    gang = pd.read_parquet(J / "topper_gangtid.parquet", columns=["fid", "gangtid_t", "i_seks_kommuner"])
+    # Gangtid fra hvert område, bare for topper i områdets kjerne (omrader.py)
+    gang = pd.concat([
+        pd.read_parquet(DATA / o / "topper_gangtid.parquet", columns=["fid", "gangtid_t", "i_kjerne"])
+        .query("i_kjerne").assign(omrade=OMRADER[o]) for o in omrader])
+    gang = gang.sort_values("gangtid_t").drop_duplicates("fid")[["fid", "gangtid_t", "omrade"]]
     t = topper.merge(avst, on="fid").merge(kontroll, on="fid", how="left").merge(gang, on="fid", how="left")
     t["avstand_m"] = t["alle_m"].round().astype(int)
-    t["gangtid_t"] = t["gangtid_t"].where(t["i_seks_kommuner"].fillna(False).astype(bool)).round(1)
+    t["gangtid_t"] = t["gangtid_t"].round(1)
     # Flagg i kartet: avvik mot SSR over 200 m, eller et tydelig høyere punkt i høydemodellen 200–280 m unna.
     # Når terrenget stiger helt ut til 300 m-kanten, er punktet en skulder på et større fjell, ikke en
     # feilplassert topp. De 249 tilfellene telles i kvalitetsrapporten, men flagges ikke i kartet.
@@ -88,24 +97,28 @@ def main() -> None:
     t["flagg"] = (dem_ekte.fillna(False) | t["flagg_ssr"].fillna(False)).astype(int)
     t["avvik_dem_m"] = t["avvik_dem_m"].round()
     t["avvik_ssr_m"] = t["avvik_ssr_m"].round()
-    t = t[["fid", "navn", "hoyde", "fylke", "avstand_m", "gangtid_t", "flagg", "avvik_dem_m", "avvik_ssr_m",
-           "geometry"]]
+    t = t[["fid", "navn", "hoyde", "fylke", "avstand_m", "gangtid_t", "omrade", "flagg", "avvik_dem_m",
+           "avvik_ssr_m", "geometry"]]
     skriv(t, "topper.geojson")
 
-    lag_gangtid_bilde()
-
-    trase = gpd.read_file(J / "trase_forslag.geojson")
+    trase, omr_info = [], []
+    for o in omrader:
+        utstrekning = lag_gangtid_bilde(o)
+        g = json.loads((DATA / o / "gangtid_sammendrag.json").read_text(encoding="utf-8"))
+        omr_info.append({
+            "nokkel": o, "navn": OMRADER[o], "bilde": f"gangtid_{o}.png", "utstrekning": utstrekning,
+            "topper": g["topper_kjerne"], "innen_3t": g["andel_innen_t"]["3"], "median_t": g["median_t"],
+            "per_kommune": g["per_kommune"],
+        })
+        if (DATA / o / "trase_forslag.geojson").exists():
+            tr = gpd.read_file(DATA / o / "trase_forslag.geojson")
+            tr["omrade"] = OMRADER[o]
+            trase.append(tr)
+    trase = pd.concat(trase, ignore_index=True)
     for k in ["gangtid_naa_t", "ny_gangtid_t", "gevinst_t", "ny_sti_km"]:
         trase[k] = trase[k].round(1)
-    skriv(trase[["navn", "hoyde", "kommune", "gangtid_naa_t", "ny_gangtid_t", "gevinst_t", "ny_sti_km", "geometry"]],
-          "trase.geojson")
-
-    with open(J / "gangtid_sammendrag.json", encoding="utf-8") as f:
-        g = json.load(f)
-    B = g["bounds_utm33"]
-    ruter = gpd.read_parquet(DATA / "fotrute.parquet", columns=["geometry"]).cx[B[0]:B[2], B[1]:B[3]]
-    ruter["geometry"] = ruter.geometry.simplify(10)
-    skriv(ruter, "fotrute_jotunheimen.geojson")
+    skriv(gpd.GeoDataFrame(trase[["navn", "hoyde", "kommune", "omrade", "gangtid_naa_t", "ny_gangtid_t",
+                                  "gevinst_t", "ny_sti_km", "geometry"]], crs=trase.crs), "trase.geojson")
 
     with open(DATA / "avstand_sammendrag.json", encoding="utf-8") as f:
         a = json.load(f)
@@ -113,12 +126,11 @@ def main() -> None:
         "topper": a["antall_topper"],
         "andel_innen_1km": a["varianter"]["alle"]["andel_innen"]["1000"],
         "median_avstand_m": a["varianter"]["alle"]["median_m"],
-        "jotunheimen_topper": g["topper_seks_kommuner"],
-        "jotunheimen_innen_3t": g["andel_innen_t"]["3"],
         "flaggede_posisjoner": int(t["flagg"].sum()),
+        "omrader": omr_info,
     }
     (UT / "nokkeltall.json").write_text(json.dumps(nokkel, ensure_ascii=False), encoding="utf-8")
-    print(nokkel)
+    print(json.dumps(nokkel, ensure_ascii=False)[:600])
 
 
 if __name__ == "__main__":

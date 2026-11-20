@@ -1,0 +1,67 @@
+{
+  "kandidater": 69,
+  "beregnet": 61,
+  "gevinst_median_t": 1.25,
+  "forslag": [
+    {
+      "fid": 870,
+      "navn": "Leirnuten",
+      "hoyde": 1486,
+      "kommune": "Suldal",
+      "gangtid_naa_t": 5.3,
+      "ny_gangtid_t": 3.28,
+      "gevinst_t": 2.03,
+      "ny_sti_t": 3.28,
+      "ny_sti_km": 10.05,
+      "stigning_m": 422.82
+    },
+    {
+      "fid": 528,
+      "navn": "Kyrkjenuten",
+      "hoyde": 1602,
+      "kommune": "Sauda",
+      "gangtid_naa_t": 5.31,
+      "ny_gangtid_t": 3.36,
+      "gevinst_t": 1.96,
+      "ny_sti_t": 3.36,
+      "ny_sti_km": 7.76,
+      "stigning_m": 1096.23
+    },
+    {
+      "fid": 1973,
+      "navn": "Svodhellerheia",
+      "hoyde": 1206,
+      "kommune": "Sandnes",
+      "gangtid_naa_t": 5.83,
+      "ny_gangtid_t": 3.89,
+      "gevinst_t": 1.94,
+      "ny_sti_t": 3.89,
+      "ny_sti_km": 12.32,
+      "stigning_m": 445.0
+    },
+    {
+      "fid": 2262,
+      "navn": "Hytteknutane",
+      "hoyde": 1139,
+      "kommune": "Valle",
+      "gangtid_naa_t": 6.42,
+      "ny_gangtid_t": 4.48,
+      "gevinst_t": 1.93,
+      "ny_sti_t": 3.75,
+      "ny_sti_km": 11.78,
+      "stigning_m": 378.02
+    },
+    {
+      "fid": 2228,
+      "navn": "Skora",
+      "hoyde": 1147,
+      "kommune": "Sandnes",
+      "gangtid_naa_t": 5.81,
+      "ny_gangtid_t": 3.88,
+      "gevinst_t": 1.93,
+      "ny_sti_t": 3.88,
+      "ny_sti_km": 11.9,
+      "stigning_m": 386.0
+    }
+  ]
+}
