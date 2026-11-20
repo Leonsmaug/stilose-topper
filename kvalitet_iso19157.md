@@ -6,35 +6,43 @@ nærmeste merkede fotrute, og hvor lang tid det tar å gå dit fra bilvei. Kvali
 
 ## Sammendrag
 
-| Element | Fotruter (Turrutebasen) | Topper (eget datasett) | DTM 10 | Veier (Overture) | Gangtidsmodellen |
+| Element | Fotruter (Turrutebasen) | Topper (SSR + Copernicus) | DTM 10 | Veier (Overture) | Gangtidsmodellen |
 |---|---|---|---|---|---|
-| Fullstendighet | Middels: bare registrerte, stort sett merkede ruter | God for topper over 1 000 m, ukjent definisjon av «topp» | God, hele landet | God for bilvei, varierer for skogsbilvei | Bare to områder (Jotunheimen, Setesdalsheiene) |
-| Logisk konsistens | Svak topologi: 4 303 delnett, 740 T-kryss uten node | God (ingen ugyldige punkter) | God | Middels (adgangsregler mangler ofte) | Avhenger av vann- og veimaske |
-| Posisjonsnøyaktighet | Ukjent: målemetode 99 på alle segmenter | 111 flagget som usikre (SSR eller høydemodell) | Oppgitt 2–3 m i høyde | Fra OSM, typisk 5–10 m | 20 m rutenett |
-| Tematisk nøyaktighet | Gradering bare på 40 %, 13 % av lengden går på bilvei | Høyde avviker median −2,7 m fra Copernicus | Terrengmodell (ikke overflate) | Klasse og adgang fra OSM-tagger | Tobler: for rask i slakt, for treg i alpint terreng |
-| Tidsmessig kvalitet | 448 segmenter med datafangst år 1800 (plassholder) | Ukjent alder | Laserdata, ulike år | Release 2026-11-18.0 | Sommerforhold, ikke snø |
+| Fullstendighet | Middels: bare registrerte, stort sett merkede ruter | God: 10 569 navngitte topper; bare 66 % av OSM-toppene og 85 % av det gamle datasettet finnes igjen innen 200–300 m | God, hele landet | God for bilvei, varierer for skogsbilvei | Bare to områder (Jotunheimen, Setesdalsheiene) |
+| Logisk konsistens | Svak topologi: 4 303 delnett, 740 T-kryss uten node | God: 873 navn på samme toppunkt slått sammen | God | Middels (adgangsregler mangler ofte) | Avhenger av vann- og veimaske |
+| Posisjonsnøyaktighet | Ukjent: målemetode 99 på alle segmenter | Toppunkt fra 30 m-modell; 1 785 flyttet over 200 m fra navnet (flagget) | Oppgitt 2–3 m i høyde | Fra OSM, typisk 5–10 m | 20 m rutenett |
+| Tematisk nøyaktighet | Gradering bare på 40 %, 13 % av lengden går på bilvei | Høyde fra Copernicus, median −3 m mot OSM og mot gammelt datasett | Terrengmodell (ikke overflate) | Klasse og adgang fra OSM-tagger | Tobler: for rask i slakt, for treg i alpint terreng |
+| Tidsmessig kvalitet | 448 segmenter med datafangst år 1800 (plassholder) | SSR hentet 20.11.2026 | Laserdata, ulike år | Release 2026-11-18.0 | Sommerforhold, ikke snø |
 
 ## Fotruter (Turrutebasen, Kartverket, CC BY 4.0)
 
 | Element | Hva er målt | Resultat | Betydning for formålet |
 |---|---|---|---|
 | Fullstendighet | Andel merket, sammenligning med umerkede stier | 96 % av segmentene er merket. Umerkede stier (N50, OSM) er ikke med. | Datasettet svarer på «merket rute», ikke «sti». Derfor ordlyden «uten merket rute». |
-| Fullstendighet (kommisjon) | Fotrute som følger vei | 13 % av lengden (7 300 km) går på bilvei, 8 % på traktorvei | Testet: med bare merkede ruter som ikke går på vei, faller andelen innen 1 km fra 18,8 % til 18,1 %. Liten effekt. |
+| Fullstendighet (kommisjon) | Fotrute som følger vei | 13 % av lengden (7 300 km) går på bilvei, 8 % på traktorvei | Testet: med bare merkede ruter som ikke går på vei, faller andelen innen 1 km fra 22,7 % til 21,4 %. Liten effekt. |
 | Logisk konsistens | Topologi med snappetoleranse 0, 1, 5 og 20 m | 4 646 delnett eksakt, 4 303 med 5 m. 740 løse ender ligger innen 5 m fra en linje uten node. | Nettet kan ikke brukes til ruteberegning uten veilag og opprydding. Gangtid er derfor regnet på rutenett, ikke graf. |
 | Logisk konsistens | Korte og lange segmenter | 348 segmenter under 1 m, ett segment på 47,9 km | Påvirker ikke avstand, men viser ujevn digitalisering. |
 | Posisjonsnøyaktighet | Feltene `målemetode` og `nøyaktighet` | Målemetode 99 («ikke registrert») på alle. Oppgitt nøyaktighet median 100 cm, 10 % over 10 m. | I praksis ukjent. Ved 1 km-terskelen betyr 10–20 m lite. |
 | Tematisk nøyaktighet | Utfylling av gradering og rutebetydning | Gradering 40 %, rutebetydning 33 % | Kan ikke brukes som vanskelighetsgrad nasjonalt. |
 | Tidsmessig kvalitet | Datafangst- og oppdateringsdato | 58 % oppdatert 2026, 30 % i 2023 (masseoppdateringer). 448 med datafangst år 1800. | Datoene sier lite om når ruta sist ble gått. |
 
-## Topper (2 997 punkter over 1 000 moh.)
+## Topper (10 569 navngitte topper over 1 000 moh.)
+
+Opphav (lineage): bygget 20.11.2026 i `skript/00b` og `00c`. Grunnlaget er alle aktive stedsnavn i SSR av typen fjell,
+topp, høyde, haug og ås (141 140 navn). Et navn blir en topp når høydemodellen (Copernicus GLO-30) har en topp over
+1 000 moh. innen 300 m fra navnepunktet. Stiger terrenget helt ut til 300 m, søkes det innen 600 m. 5 392 navn i
+lisider uten topp innen 600 m er tatt ut, og 873 navn som peker på samme toppunkt er slått sammen. Det gamle
+datasettet med 2 997 topper hadde ukjent opphav og brukes nå bare som kontroll.
 
 | Element | Hva er målt | Resultat | Betydning |
 |---|---|---|---|
-| Posisjonsnøyaktighet | Avstand til høyeste punkt i høydemodellen innen 300 m (Copernicus 30 m) | Median 33 m, 90-persentil 271 m | De fleste punktene ligger på toppen. |
-| Posisjonsnøyaktighet | Avstand til stedsnavnet i SSR | 75 % har 0 m: SSR er trolig kilden, så kontrollen er ikke uavhengig | Bare 74 punkter avviker over 200 m. |
-| Posisjonsnøyaktighet | Flagg i kartet | 111 punkter (SSR over 200 m, eller tydelig høyere punkt 200–280 m unna). 249 «skuldre» der terrenget stiger helt ut til 300 m er ikke flagget. | Usikkerheten vises som ring i kartet. |
-| Følsomhet | Flytte alle toppene til DEM-toppen | Andel innen 1 km endres fra 18,8 % til 18,6 %; 27 topper bytter klasse | Hovedtallet tåler posisjonsfeilen. |
-| Tematisk nøyaktighet | Høyde mot Copernicus | Median −2,7 m, 74 avviker over 50 m | Brukes ikke i analysen ut over filteret ≥ 1 000 m. |
+| Fullstendighet (mot OSM) | OSM-topper ≥ 1 000 m fra Overture (5 619) med SSR-topp innen 200 m | 66 % | En tredel av OSM-toppene mangler i utvalget: unavngitte topper, andre navnetyper eller avvikende posisjon. |
+| Fullstendighet (OSM mot SSR) | SSR-topper med OSM-topp innen 200 m | 35 % | OSM er langt mindre fullstendig enn det autoritative registeret. |
+| Fullstendighet (gammelt datasett) | Gamle topper med ny topp innen 300 m | 85 % | Resten er f.eks. topper der SSR bruker en annen navnetype (Buanosi, Veslfjellkyrkja). |
+| Posisjonsnøyaktighet | Flytting fra navnepunkt til toppunkt | Median 38 m, 90-persentil 282 m. 1 785 over 200 m (flagget med ring) | Over 200 m kan navnet gjelde en annen topp enn den som ble funnet. |
+| Følsomhet | Avstand til fotrute fra navnepunktet i stedet for toppunktet | 22,7 % → 23,0 % innen 1 km; 136 topper bytter klasse | Hovedtallet tåler posisjonsusikkerheten. |
+| Tematisk nøyaktighet | Høyde mot OSM-taggen ele og mot det gamle datasettet | Median −3 m mot begge; 57 avvik over 50 m mot OSM | Copernicus er en 30 m overflatemodell: spisse tinder blir litt for lave. |
+| Tematisk nøyaktighet | Navnetype | Fjell 6 394, topp 2 046, haug 1 110, ås 519, høyde 500 | «Fjell» i SSR kan gjelde hele massivet; toppunktet er da det høyeste nær navnet. |
 
 ## DTM 10 (Kartverket, CC BY 4.0) og Copernicus DEM
 

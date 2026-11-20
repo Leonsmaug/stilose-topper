@@ -1,5 +1,5 @@
 {
-  "antall_topper": 2997,
+  "antall_topper": 10569,
   "terskler_m": [
     250,
     500,
@@ -9,177 +9,177 @@
   "varianter": {
     "alle": {
       "andel_innen": {
-        "250": 0.0741,
-        "500": 0.0991,
-        "1000": 0.1875,
-        "2000": 0.3911
+        "250": 0.0782,
+        "500": 0.1273,
+        "1000": 0.2274,
+        "2000": 0.4208
       },
-      "median_m": 2658,
-      "p90_m": 8219,
-      "maks_m": 28017
+      "median_m": 2526,
+      "p90_m": 8156,
+      "maks_m": 30798
     },
     "merket": {
       "andel_innen": {
-        "250": 0.0717,
-        "500": 0.0968,
-        "1000": 0.1845,
-        "2000": 0.3871
+        "250": 0.0736,
+        "500": 0.121,
+        "1000": 0.2192,
+        "2000": 0.4104
       },
-      "median_m": 2701,
-      "p90_m": 8308,
-      "maks_m": 28017
+      "median_m": 2610,
+      "p90_m": 8386,
+      "maks_m": 36139
     },
     "merket_ikke_vei": {
       "andel_innen": {
-        "250": 0.0714,
-        "500": 0.0958,
-        "1000": 0.1812,
-        "2000": 0.3764
+        "250": 0.072,
+        "500": 0.1184,
+        "1000": 0.2137,
+        "2000": 0.3995
       },
-      "median_m": 2800,
-      "p90_m": 8548,
-      "maks_m": 28017
+      "median_m": 2689,
+      "p90_m": 8644,
+      "maks_m": 37145
     }
   },
   "per_fylke": [
     {
       "fylke": "Innlandet",
-      "topper": 786,
-      "uten_rute_1km": 626,
-      "median_m": 2672.0,
-      "andel_uten": 0.796
+      "topper": 2575,
+      "uten_rute_1km": 1940,
+      "median_m": 2462.0,
+      "andel_uten": 0.753
     },
     {
       "fylke": "Vestland",
-      "topper": 685,
-      "uten_rute_1km": 543,
-      "median_m": 2494.0,
-      "andel_uten": 0.793
-    },
-    {
-      "fylke": "Møre og Romsdal",
-      "topper": 377,
-      "uten_rute_1km": 302,
-      "median_m": 2019.0,
+      "topper": 2237,
+      "uten_rute_1km": 1791,
+      "median_m": 2522.0,
       "andel_uten": 0.801
     },
     {
+      "fylke": "Telemark",
+      "topper": 1066,
+      "uten_rute_1km": 919,
+      "median_m": 4210.0,
+      "andel_uten": 0.862
+    },
+    {
+      "fylke": "Møre og Romsdal",
+      "topper": 963,
+      "uten_rute_1km": 770,
+      "median_m": 1987.0,
+      "andel_uten": 0.8
+    },
+    {
       "fylke": "Nordland",
-      "topper": 281,
-      "uten_rute_1km": 266,
-      "median_m": 4661.0,
-      "andel_uten": 0.947
+      "topper": 691,
+      "uten_rute_1km": 641,
+      "median_m": 4908.0,
+      "andel_uten": 0.928
     },
     {
       "fylke": "Troms",
-      "topper": 211,
-      "uten_rute_1km": 190,
-      "median_m": 3398.0,
-      "andel_uten": 0.9
-    },
-    {
-      "fylke": "Trøndelag",
-      "topper": 183,
-      "uten_rute_1km": 150,
-      "median_m": 3088.0,
-      "andel_uten": 0.82
-    },
-    {
-      "fylke": "Telemark",
-      "topper": 164,
-      "uten_rute_1km": 143,
-      "median_m": 4459.0,
-      "andel_uten": 0.872
+      "topper": 657,
+      "uten_rute_1km": 585,
+      "median_m": 3921.0,
+      "andel_uten": 0.89
     },
     {
       "fylke": "Buskerud",
-      "topper": 177,
-      "uten_rute_1km": 112,
-      "median_m": 1445.0,
-      "andel_uten": 0.633
+      "topper": 1102,
+      "uten_rute_1km": 561,
+      "median_m": 1049.0,
+      "andel_uten": 0.509
+    },
+    {
+      "fylke": "Trøndelag",
+      "topper": 477,
+      "uten_rute_1km": 368,
+      "median_m": 2776.0,
+      "andel_uten": 0.771
     },
     {
       "fylke": "Agder",
-      "topper": 75,
-      "uten_rute_1km": 53,
-      "median_m": 1711.0,
-      "andel_uten": 0.707
+      "topper": 494,
+      "uten_rute_1km": 353,
+      "median_m": 1986.0,
+      "andel_uten": 0.715
     },
     {
       "fylke": "Rogaland",
-      "topper": 47,
-      "uten_rute_1km": 39,
-      "median_m": 1906.0,
-      "andel_uten": 0.83
+      "topper": 283,
+      "uten_rute_1km": 215,
+      "median_m": 2043.0,
+      "andel_uten": 0.76
     },
     {
       "fylke": "Finnmark",
-      "topper": 11,
-      "uten_rute_1km": 11,
-      "median_m": 6398.0,
-      "andel_uten": 1.0
+      "topper": 24,
+      "uten_rute_1km": 23,
+      "median_m": 5319.0,
+      "andel_uten": 0.958
     }
   ],
   "lengst_unna": [
     {
-      "navn": "Máissavárri",
-      "hoyde": 1010,
-      "fylke": "Troms",
-      "alle_m": 28017.0
+      "navn": "Seilandstuva",
+      "hoyde": 1073,
+      "fylke": "Finnmark",
+      "alle_m": 30798.0
     },
     {
-      "navn": "Unna Áldasaš",
-      "hoyde": 1267,
-      "fylke": "Troms",
-      "alle_m": 25938.0
-    },
-    {
-      "navn": "Stuora Áldas",
-      "hoyde": 1222,
-      "fylke": "Troms",
-      "alle_m": 23025.0
-    },
-    {
-      "navn": "Kalklavtinden",
-      "hoyde": 1002,
-      "fylke": "Nordland",
-      "alle_m": 19751.0
-    },
-    {
-      "navn": "Eidsfjellet",
-      "hoyde": 1121,
-      "fylke": "Innlandet",
-      "alle_m": 19126.0
-    },
-    {
-      "navn": "Storkorken",
+      "navn": "Čearročohkka",
       "hoyde": 1126,
-      "fylke": "Nordland",
-      "alle_m": 18275.0
+      "fylke": "Troms",
+      "alle_m": 29326.0
     },
     {
-      "navn": "Ormetjønneggi",
-      "hoyde": 1392,
-      "fylke": "Telemark",
-      "alle_m": 18184.0
+      "navn": "Máissávárri",
+      "hoyde": 1013,
+      "fylke": "Troms",
+      "alle_m": 27972.0
     },
     {
-      "navn": "Onne-Giebnie",
-      "hoyde": 1071,
+      "navn": "Rivgoaivi",
+      "hoyde": 1435,
+      "fylke": "Troms",
+      "alle_m": 26948.0
+    },
+    {
+      "navn": "Unna Aldasaš",
+      "hoyde": 1265,
+      "fylke": "Troms",
+      "alle_m": 25906.0
+    },
+    {
+      "navn": "Jovnnetčohkat",
+      "hoyde": 1214,
+      "fylke": "Troms",
+      "alle_m": 23471.0
+    },
+    {
+      "navn": "Stuora Alddas",
+      "hoyde": 1220,
+      "fylke": "Troms",
+      "alle_m": 22988.0
+    },
+    {
+      "navn": "Jovnnet",
+      "hoyde": 1050,
+      "fylke": "Troms",
+      "alle_m": 21083.0
+    },
+    {
+      "navn": "Sæterfjellet",
+      "hoyde": 1045,
+      "fylke": "Innlandet",
+      "alle_m": 20836.0
+    },
+    {
+      "navn": "Jitneme / Jetnamsfjellet",
+      "hoyde": 1337,
       "fylke": "Trøndelag",
-      "alle_m": 18058.0
-    },
-    {
-      "navn": "Saltpytteggi",
-      "hoyde": 1583,
-      "fylke": "Telemark",
-      "alle_m": 17862.0
-    },
-    {
-      "navn": "Ørneskorken",
-      "hoyde": 1167,
-      "fylke": "Nordland",
-      "alle_m": 17799.0
+      "alle_m": 19961.0
     }
   ]
 }

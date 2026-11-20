@@ -2,138 +2,138 @@
   "kilde_grenser": "Overture divisions 2026-11-18.0 (division_area, county, land)",
   "km_rute_totalt": 53594,
   "median_km_per_100km2": 17.6,
-  "fjellkommuner_min_10_topper": 80,
+  "fjellkommuner_min_10_topper": 122,
   "tynnest_fjellkommuner": [
     {
       "kommune": "Sørfold",
-      "topper": 11,
+      "topper": 43,
       "km_per_100km2": 1.6,
       "innen_1km": 0.0
     },
     {
+      "kommune": "Etnedal",
+      "topper": 30,
+      "km_per_100km2": 1.64,
+      "innen_1km": 0.03
+    },
+    {
       "kommune": "Grane",
-      "topper": 10,
+      "topper": 37,
       "km_per_100km2": 1.68,
       "innen_1km": 0.0
     },
     {
+      "kommune": "Seljord",
+      "topper": 87,
+      "km_per_100km2": 1.74,
+      "innen_1km": 0.09
+    },
+    {
+      "kommune": "Kåfjord",
+      "topper": 58,
+      "km_per_100km2": 1.98,
+      "innen_1km": 0.05
+    },
+    {
       "kommune": "Lierne",
-      "topper": 18,
+      "topper": 28,
       "km_per_100km2": 2.76,
       "innen_1km": 0.0
     },
     {
       "kommune": "Stor-Elvdal",
-      "topper": 20,
+      "topper": 82,
       "km_per_100km2": 3.52,
-      "innen_1km": 0.05
+      "innen_1km": 0.04
     },
     {
       "kommune": "Volda",
-      "topper": 27,
+      "topper": 82,
       "km_per_100km2": 3.76,
-      "innen_1km": 0.07
+      "innen_1km": 0.16
     },
     {
       "kommune": "Midtre Gauldal",
-      "topper": 14,
+      "topper": 43,
       "km_per_100km2": 3.85,
-      "innen_1km": 0.14
+      "innen_1km": 0.16
     },
     {
-      "kommune": "Steigen",
-      "topper": 13,
-      "km_per_100km2": 5.31,
-      "innen_1km": 0.0
-    },
-    {
-      "kommune": "Hattfjelldal",
-      "topper": 17,
-      "km_per_100km2": 5.42,
-      "innen_1km": 0.12
-    },
-    {
-      "kommune": "Rendalen",
-      "topper": 23,
-      "km_per_100km2": 5.6,
-      "innen_1km": 0.09
-    },
-    {
-      "kommune": "Vinje",
-      "topper": 67,
-      "km_per_100km2": 5.76,
-      "innen_1km": 0.09
+      "kommune": "Hjartdal",
+      "topper": 76,
+      "km_per_100km2": 4.93,
+      "innen_1km": 0.05
     }
   ],
   "tettest_fjellkommuner": [
     {
-      "kommune": "Gausdal",
-      "topper": 21,
-      "km_per_100km2": 26.35,
-      "innen_1km": 0.43
-    },
-    {
-      "kommune": "Hol",
-      "topper": 38,
-      "km_per_100km2": 27.79,
-      "innen_1km": 0.21
-    },
-    {
-      "kommune": "Sandnes",
-      "topper": 12,
-      "km_per_100km2": 29.41,
-      "innen_1km": 0.17
-    },
-    {
-      "kommune": "Modalen",
+      "kommune": "Lavangen",
       "topper": 10,
-      "km_per_100km2": 29.59,
+      "km_per_100km2": 30.05,
       "innen_1km": 0.5
     },
     {
-      "kommune": "Ulvik",
-      "topper": 19,
-      "km_per_100km2": 29.91,
-      "innen_1km": 0.32
+      "kommune": "Alvdal",
+      "topper": 87,
+      "km_per_100km2": 30.26,
+      "innen_1km": 0.38
     },
     {
-      "kommune": "Alvdal",
-      "topper": 21,
-      "km_per_100km2": 30.26,
-      "innen_1km": 0.33
+      "kommune": "Rindal",
+      "topper": 13,
+      "km_per_100km2": 32.18,
+      "innen_1km": 0.46
     },
     {
       "kommune": "Rauma",
-      "topper": 72,
+      "topper": 160,
       "km_per_100km2": 32.29,
-      "innen_1km": 0.32
+      "innen_1km": 0.37
     },
     {
       "kommune": "Sør-Fron",
-      "topper": 10,
+      "topper": 74,
       "km_per_100km2": 33.81,
-      "innen_1km": 0.2
+      "innen_1km": 0.43
     },
     {
       "kommune": "Ål",
-      "topper": 24,
+      "topper": 214,
       "km_per_100km2": 34.19,
-      "innen_1km": 0.58
+      "innen_1km": 0.49
     },
     {
       "kommune": "Tjeldsund",
-      "topper": 11,
+      "topper": 18,
       "km_per_100km2": 38.24,
-      "innen_1km": 0.45
+      "innen_1km": 0.39
+    },
+    {
+      "kommune": "Øyer",
+      "topper": 43,
+      "km_per_100km2": 45.72,
+      "innen_1km": 0.72
+    },
+    {
+      "kommune": "Nesbyen",
+      "topper": 103,
+      "km_per_100km2": 48.53,
+      "innen_1km": 0.78
+    },
+    {
+      "kommune": "Gol",
+      "topper": 58,
+      "km_per_100km2": 60.72,
+      "innen_1km": 0.9
     }
   ],
   "korrelasjon_tetthet_innen_1km": 0.73,
   "utvalgte": [
     {
       "kommune": "Sirdal",
-      "topper": 14,
+      "topper": 57,
       "km_per_100km2": 16.86,
-      "innen_1km": 0.36
+      "innen_1km": 0.4
     },
     {
       "kommune": "Kristiansand",
@@ -143,33 +143,33 @@
     },
     {
       "kommune": "Bykle",
-      "topper": 28,
+      "topper": 255,
       "km_per_100km2": 14.72,
-      "innen_1km": 0.21
+      "innen_1km": 0.24
     },
     {
       "kommune": "Valle",
-      "topper": 29,
+      "topper": 163,
       "km_per_100km2": 17.42,
       "innen_1km": 0.31
     },
     {
       "kommune": "Luster",
-      "topper": 100,
+      "topper": 193,
       "km_per_100km2": 11.97,
-      "innen_1km": 0.15
+      "innen_1km": 0.13
     },
     {
       "kommune": "Vang",
-      "topper": 54,
+      "topper": 199,
       "km_per_100km2": 24.94,
-      "innen_1km": 0.43
+      "innen_1km": 0.37
     },
     {
       "kommune": "Lom",
-      "topper": 147,
+      "topper": 252,
       "km_per_100km2": 16.38,
-      "innen_1km": 0.17
+      "innen_1km": 0.19
     }
   ]
 }

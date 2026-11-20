@@ -90,7 +90,7 @@ def main() -> None:
     for t in TERSKLER:
         ax.axvline(t / 1000, color="#999", lw=0.6)
     ax.set_xlabel("Avstand i luftlinje fra topp til nærmeste fotrute (km)")
-    ax.set_ylabel("Andel av 2 997 topper (%)")
+    ax.set_ylabel(f"Andel av {n:,} topper (%)".replace(",", " "))
     ax.set_xlim(0, 5)
     ax.set_ylim(0, 100)
     ax.grid(alpha=0.2)

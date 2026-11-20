@@ -1,0 +1,51 @@
+{
+  "kilde": "SSR (ws.geonorge.no/stedsnavn/v1, hentet 2026-11-20) + Copernicus DEM GLO-30",
+  "regel": "SSR-type fjell/topp/høyde/haug/ås, topp i høydemodellen innen 300 m (600 m ved stigning til kanten) ≥ 1000 moh.",
+  "ssr_kandidater": 141140,
+  "over_grensen_for_sammenslaaing": 11442,
+  "slaatt_sammen": 873,
+  "paa_kanten_300m": 7234,
+  "uten_topp_600m": 5392,
+  "topper": 10569,
+  "flagg_flyttet_over_200m": 1785,
+  "per_type": {
+    "Fjell": 6394,
+    "Topp": 2046,
+    "Haug": 1110,
+    "Ås": 519,
+    "Høyde": 500
+  },
+  "flytting_median_m": 38.0,
+  "hoyeste": [
+    {
+      "navn": "Galdhøpiggen",
+      "hoyde": 2459
+    },
+    {
+      "navn": "Glittertinden",
+      "hoyde": 2448
+    },
+    {
+      "navn": "Surtningssue",
+      "hoyde": 2362
+    },
+    {
+      "navn": "Austtoppen",
+      "hoyde": 2354
+    },
+    {
+      "navn": "Keilhaus topp",
+      "hoyde": 2347
+    }
+  ],
+  "sprak": {
+    "Norsk": 9682,
+    "Nordsamisk": 314,
+    "Norsk / Nordsamisk": 106,
+    "Lulesamisk": 87,
+    "Nordsamisk / Norsk": 85,
+    "Norsk / Sørsamisk": 79,
+    "Sørsamisk / Norsk": 71,
+    "Norsk / Lulesamisk": 59
+  }
+}
