@@ -12,60 +12,160 @@
 <div id="kart" role="region" aria-label="Kart"></div>
 
 <aside id="panel">
-  <button id="lukk" aria-label="Skjul panelet" title="Skjul panelet">×</button>
-  <h1>Stiløse topper</h1>
-  <p class="ingress">Hvor langt er det fra Norges <span data-n="topper">2 997</span> topper over 1 000 moh. til nærmeste
-    fotrute i Turrutebasen, og hvor lang tid tar det å gå dit fra bilvei?</p>
+  <header class="hode">
+    <button id="lukk" aria-label="Skjul panelet" title="Skjul panelet">×</button>
+    <p class="overtittel">IS-930 · prototype</p>
+    <h1>Stiløse topper</h1>
+    <p class="ingress">Hvor langt er det fra Norges <span data-n="topper">2 997</span> topper over 1 000 moh. til
+      nærmeste fotrute i Turrutebasen, og hvor lang tid tar det å gå dit fra bilvei?</p>
+    <nav class="faner" role="tablist">
+      <button role="tab" data-fane="funn" aria-selected="true">Funn</button>
+      <button role="tab" data-fane="kartlag" aria-selected="false">Kartlag</button>
+      <button role="tab" data-fane="metode" aria-selected="false">Metode</button>
+      <button role="tab" data-fane="om" aria-selected="false">Om</button>
+    </nav>
+  </header>
 
-  <div class="tall">
-    <div class="hel"><b data-n="andel_innen_1km">19 %</b><span>av alle toppene har fotrute innen 1 km i luftlinje</span></div>
+  <div class="innhold">
+    <!-- ================= FUNN ================= -->
+    <section role="tabpanel" data-fane="funn">
+      <div class="tall">
+        <div><b data-n="andel_innen_1km">19 %</b><span>av toppene har fotrute innen 1 km i luftlinje</span></div>
+        <div><b data-n="median_avstand">2,7 km</b><span>er median avstand fra topp til nærmeste fotrute</span></div>
+      </div>
+
+      <h2>Gangtid fra bilvei i to fjellområder</h2>
+      <div class="omrader" id="omrader"></div>
+
+      <h2>Hva kan vi lese ut av kartet?</h2>
+      <ol class="funn">
+        <li><b>Fire av fem topper har ikke fotrute innen 1 km.</b> Turrutebasen beskriver først og fremst
+          nettet mellom hytter, dalfører og parkeringer. De fleste toppene ligger utenfor det, også i godt
+          utbygde turområder.</li>
+        <li><b>Flest i Innlandet, størst andel i Nordland.</b> Innlandet har flest topper uten fotrute innen 1 km
+          (626). I Nordland gjelder det 95 % av toppene. Det kan skyldes at mange ruter der ikke er registrert i Turrutebasen.</li>
+        <li><b>Rutetettheten forklarer mye.</b> Kommuner med mange km fotrute per 100 km² har også større andel
+          topper nær en rute (rangkorrelasjon 0,73). Slå på laget «Fotrutetetthet» for å se mønsteret.</li>
+        <li><b>Nærhet til vei betyr mer enn antall ruter.</b> Setesdalsheiene har lavere rutetetthet enn
+          Jotunheimen, men flere topper nås innen 3 timer (59 % mot 44 %). Heia er slakere, og flere veier går langt inn i fjellet,
+          mens toppene i Jotunheimen er høyere og ligger lenger fra vei.</li>
+        <li><b>Hovedtallet tåler usikkerheten.</b> 111 topper har usikker posisjon (ring i kartet). Flytter vi
+          alle toppene til høyeste punkt i høydemodellen, endres andelen innen 1 km bare fra 18,8 % til 18,6 %.</li>
+      </ol>
+
+      <div class="forventning">
+        <h3>Forventet før analysen og målt etterpå</h3>
+        <table>
+          <thead><tr><th></th><th>Anslag</th><th>Målt</th></tr></thead>
+          <tbody>
+            <tr><td>Topper med fotrute innen 1 km</td><td>40 %</td><td>19 %</td></tr>
+            <tr><td>Jotunheimen innen 3 t fra bilvei</td><td>60 %</td><td>44 %</td></tr>
+          </tbody>
+        </table>
+        <p class="svak">Anslagene ble skrevet ned 19.11. før resultatene forelå. Begge var for høye.</p>
+      </div>
+    </section>
+
+    <!-- ================= KARTLAG ================= -->
+    <section role="tabpanel" data-fane="kartlag" hidden>
+      <h2>Bakgrunnskart</h2>
+      <div class="bakgrunner" id="bakgrunner" role="radiogroup" aria-label="Bakgrunnskart"></div>
+
+      <h2>Topper og ruter</h2>
+      <div class="lag">
+        <label class="bryter"><input type="checkbox" data-lag="topper" checked><span></span>Topper etter avstand til fotrute</label>
+        <div class="tegnforklaring">
+          <ul class="tegn rad" id="tegn-avstand"></ul>
+          <ul class="tegn"><li><i class="sirkel flagg"></i>Usikker posisjon (avvik over 200 m mot SSR eller høydemodell)</li></ul>
+        </div>
+      </div>
+      <div class="lag">
+        <label class="bryter"><input type="checkbox" data-lag="fotrute" checked><span></span>Fotruter (hele Turrutebasen)</label>
+        <div class="tegnforklaring">
+          <ul class="tegn rad"><li><i class="strek rute"></i>Merket</li><li><i class="strek rute umerket"></i>Umerket</li></ul>
+          <p class="svak">Detaljerte ruter lastes når du zoomer inn.</p>
+        </div>
+      </div>
+      <div class="lag">
+        <label class="bryter"><input type="checkbox" data-lag="trase" checked><span></span>Trasé-forslag (illustrasjon)</label>
+        <div class="tegnforklaring">
+          <ul class="tegn"><li><i class="strek trase"></i>Minste-kostnadsvei fra rutenettet til toppen</li></ul>
+        </div>
+      </div>
+
+      <h2>Analyseflater</h2>
+      <div class="lag">
+        <label class="bryter"><input type="checkbox" data-lag="gangtid" checked><span></span>Gangtid fra nærmeste bilvei</label>
+        <div class="tegnforklaring">
+          <ul class="tegn rad" id="tegn-gangtid"></ul>
+          <p class="svak">Bare Jotunheimen og Setesdalsheiene.</p>
+        </div>
+      </div>
+      <div class="lag">
+        <label class="bryter"><input type="checkbox" data-lag="tetthet"><span></span>Fotrutetetthet per kommune</label>
+        <div class="tegnforklaring">
+          <ul class="tegn rad" id="tegn-tetthet"></ul>
+          <p class="svak">Km fotrute per 100 km² landareal. Normalisert, så store og små kommuner kan sammenlignes.</p>
+        </div>
+      </div>
+      <label class="glider">Gjennomsiktighet for flatene <input type="range" id="flate-alfa" min="0.2" max="1" step="0.05" value="0.6"></label>
+
+      <p class="tips">Klikk et tomt sted i kartet for punktinfo: høyde, kommune, matrikkelnummer, adresse,
+        stedsnavn og koordinater i UTM 33, UTM 32, WGS 84 og Web Mercator.</p>
+    </section>
+
+    <!-- ================= METODE ================= -->
+    <section role="tabpanel" data-fane="metode" hidden>
+      <ol class="steg">
+        <li><h3>Data</h3>
+          <p>2 997 topper over 1 000 moh. og 138 290 fotrutesegmenter (54 469 km) fra Turrutebasen, hentet fra
+            Kartverkets WFS. Alt regnes i EUREF89 UTM 33, samme projeksjon som kartet, så avstander og arealer er nær riktige.</p></li>
+        <li><h3>Avstand til fotrute</h3>
+          <p>Luftlinje fra hvert toppunkt til nærmeste fotrute. Hovedtallet er andelen innen 1 km, og fargene i
+            kartet viser seks avstandsklasser. Alle fotruter teller, også umerkede og de som følger vei.</p></li>
+        <li><h3>Gangtid fra bilvei</h3>
+          <p>Kartverkets DTM 10 slått sammen til celler på 20 × 20 m. Farten følger Toblers formel,
+            <span class="formel">v = 6 · e<sup>−3,5·|s+0,05|</sup> km/t</span>, der s er helningen. Utenfor
+            sti brukes 0,6 × Tobler. Vann er sperret der ingen vei eller rute krysser. Start er alle celler med
+            vei åpen for bil (Overture Maps, filtrert). Minste samlede tid fra vei regnes for hver celle.</p></li>
+        <li><h3>Trasé-forslag</h3>
+          <p>For toppene der en ny sti ville spart mest tid, finnes minste-kostnadsveien fra nærmeste fotrute.
+            Bre (NVE Breatlas) og helning over 35° unngås. Forslagene viser metoden, de er ikke anbefalinger.</p></li>
+        <li><h3>Kvalitet (ISO 19157)</h3>
+          <p>Toppenes posisjon er kontrollert mot stedsnavn (SSR) og høydemodell. Fotrutenettet er sjekket for
+            topologi: 4 303 delnett og 740 kryss uten node, så avstand i luftlinje er brukt i stedet for nettverk.</p></li>
+      </ol>
+      <h2>Begrensninger</h2>
+      <ul class="punkt">
+        <li>Luftlinje sier ingenting om terrenget mellom topp og rute.</li>
+        <li>Toblers formel er for rask i slakt terreng og for treg i bratt alpint terreng. Bre, snø, vær og
+          klatring er ikke med.</li>
+        <li>Turrutebasen er ikke komplett. Umerkede stier som bare finnes i N50 eller OpenStreetMap, er ikke med.</li>
+        <li>Veifilteret kan ta med stengte bomveier og utelate åpne private veier.</li>
+      </ul>
+    </section>
+
+    <!-- ================= OM ================= -->
+    <section role="tabpanel" data-fane="om" hidden>
+      <div class="ansvar">
+        <h3>Dette er ikke en turplanlegger</h3>
+        <p>«Uten merket rute» sier bare at Turrutebasen ikke har en fotrute nær toppen. Det sier ingenting om at
+          toppen er lett, trygg eller lovlig å gå til. Trasé-forslagene er ikke vurdert for vern, villrein,
+          eierforhold eller fare. Setesdalsheiene er et nasjonalt villreinområde, der nye stier er en reell konflikt.</p>
+      </div>
+      <h2>Kilder</h2>
+      <ul class="punkt kilder">
+        <li>Fotruter: Turrutebasen, Kartverket (CC BY 4.0)</li>
+        <li>Høyde: DTM 10, Kartverket (CC BY 4.0)</li>
+        <li>Veier, vann og kommunegrenser: Overture Maps Foundation (ODbL)</li>
+        <li>Bre: Breatlas, NVE (NLOD)</li>
+        <li>Punktinfo: Kartverkets API-er på ws.geonorge.no</li>
+        <li>Bakgrunnskart: Kartverket, OpenStreetMap-bidragsytere, CARTO, OpenTopoMap (se valg under Kartlag)</li>
+      </ul>
+      <p class="svak">Prosjektoppgave i IS-930 Introduksjon til geografisk IT og KI, UiA, høsten 2026.
+        Kartet bruker OpenLayers og proj4 i EUREF89 UTM 33 (EPSG:25833).</p>
+    </section>
   </div>
-  <h2>Gangtid i to fjellområder</h2>
-  <div class="tall" id="omrader"></div>
-
-  <h2>Kartlag</h2>
-  <label><input type="checkbox" data-lag="topper" checked> Topper etter avstand til fotrute</label>
-  <label><input type="checkbox" data-lag="gangtid" checked> Gangtid fra bilvei (Jotunheimen og Setesdalsheiene)</label>
-  <label><input type="checkbox" data-lag="fotrute" checked> Fotruter (hele Turrutebasen)</label>
-  <label><input type="checkbox" data-lag="trase" checked> Trasé-forslag (illustrasjon)</label>
-  <label><input type="checkbox" data-lag="tetthet"> Fotrutetetthet per kommune</label>
-
-  <h2>Avstand fra topp til nærmeste fotrute</h2>
-  <ul class="tegn" id="tegn-avstand"></ul>
-  <ul class="tegn"><li><i class="sirkel flagg"></i>Usikker posisjon (avvik over 200 m mot SSR eller høydemodell)</li></ul>
-
-  <h2>Fotrutetetthet (km per 100 km²)</h2>
-  <ul class="tegn rad" id="tegn-tetthet"></ul>
-  <p class="svak">Km fotrute i Turrutebasen per 100 km² landareal i kommunen. Normalisert, så store og små
-    kommuner kan sammenlignes.</p>
-
-  <h2>Gangtid fra nærmeste bilvei</h2>
-  <ul class="tegn rad" id="tegn-gangtid"></ul>
-  <ul class="tegn"><li><i class="strek trase"></i>Trasé-forslag: minste-kostnadsvei fra rutenettet</li>
-    <li><i class="strek rute"></i>Merket fotrute i Turrutebasen</li>
-    <li><i class="strek rute umerket"></i>Umerket fotrute</li></ul>
-  <p class="svak">Klikk i kartet for punktinfo: høyde, kommune, matrikkelnummer, nærmeste adresse,
-    stedsnavn og koordinater i UTM 33, UTM 32, WGS 84 og Web Mercator.</p>
-
-  <details class="ansvar" open>
-    <summary>Dette er ikke en turplanlegger</summary>
-    <p>«Uten merket rute» sier bare at Turrutebasen ikke har en fotrute nær toppen. Det sier ingenting om at
-      toppen er lett, trygg eller lovlig å gå til. Gangtiden er regnet med Toblers formel på en høydemodell og
-      tar ikke hensyn til bre, skred, vær eller klatring. Modellen er for rask i slakt terreng og for treg i
-      bratt alpint terreng. Trasé-forslagene viser metoden og er ikke vurdert for vern, villrein, eierforhold eller fare.
-      Setesdalsheiene er et nasjonalt villreinområde, der nye stier er en reell konflikt.</p>
-  </details>
-
-  <details>
-    <summary>Metode og kilder</summary>
-    <p>Avstand i luftlinje fra toppunkt til nærmeste fotrute (EPSG:25833). Gangtid på 20 m rutenett fra
-      Kartverkets DTM 10: sti-fart på fotrute, 0,6 × Tobler utenfor sti, vann sperret, start på veier åpne
-      for bil (Overture, filtrert). Kartet er i EUREF89 UTM 33 (EPSG:25833), samme projeksjon som analysen,
-      så areal og form er nær riktig i hele landet. Prosjektoppgave i IS-930, UiA, høsten 2026.</p>
-    <p class="kilder">Fotruter: Turrutebasen, Kartverket (CC BY 4.0) · Høyde: DTM 10, Kartverket (CC BY 4.0) ·
-      Veier og vann: Overture Maps Foundation (ODbL) · Bre: Breatlas, NVE (NLOD) · Kommunegrenser: Overture Maps Foundation (ODbL) ·
-      Punktinfo: Kartverkets API-er på ws.geonorge.no · Bakgrunnskart: © Kartverket</p>
-  </details>
 </aside>
 <button id="vis" aria-label="Vis panelet" hidden>☰ Stiløse topper</button>
 

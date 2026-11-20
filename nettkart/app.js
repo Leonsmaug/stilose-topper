@@ -43,18 +43,46 @@ const UTSTREKNING = [-2500000, 3500000, 3045984, 9045984];
 ol.proj.get(EPSG).setExtent(UTSTREKNING);
 const NORGE = [-90000, 6430000, 1130000, 7970000];
 
-const bakgrunn = new ol.layer.Tile({
-  source: new ol.source.XYZ({
-    url: "https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/utm33n/{z}/{y}/{x}.png",
-    projection: EPSG, crossOrigin: "anonymous",
-    tileGrid: new ol.tilegrid.TileGrid({
-      extent: UTSTREKNING, origin: [-2500000, 9045984], tileSize: 256,
-      resolutions: Array.from({ length: 18 }, (_, z) => 21664 / 2 ** z),
-    }),
-    attributions: '© <a href="https://www.kartverket.no/" target="_blank" rel="noopener">Kartverket</a>',
-  }),
-  opacity: 0.9,
+// Bakgrunnskart. Kartverkets cache har ferdige fliser i UTM 33. De andre finnes bare i Web Mercator
+// (EPSG:3857) og omprojiseres av OpenLayers i nettleseren. OpenFreeMap og andre vektorfliser kan ikke
+// omprojiseres i OpenLayers, derfor brukes rasterfliser fra CARTO og OpenTopoMap som moderne alternativ.
+const KV_RUTENETT = new ol.tilegrid.TileGrid({
+  extent: UTSTREKNING, origin: [-2500000, 9045984], tileSize: 256,
+  resolutions: Array.from({ length: 18 }, (_, z) => 21664 / 2 ** z),
 });
+const KV_ATTR = '© <a href="https://www.kartverket.no/" target="_blank" rel="noopener">Kartverket</a>';
+const OSM_ATTR = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bidragsytere';
+const kartverket = (lag) => new ol.source.XYZ({
+  url: `https://cache.kartverket.no/v1/wmts/1.0.0/${lag}/default/utm33n/{z}/{y}/{x}.png`,
+  projection: EPSG, crossOrigin: "anonymous", tileGrid: KV_RUTENETT, attributions: KV_ATTR,
+});
+const mercator = (url, attr, maxZoom = 19) => new ol.source.XYZ({ url, crossOrigin: "anonymous", attributions: attr, maxZoom });
+const BAKGRUNNER = [
+  { id: "graa", navn: "Kartverket gråtone", farge: "linear-gradient(135deg,#eee,#bbb)", kilde: () => kartverket("topograatone") },
+  { id: "topo", navn: "Kartverket topo", farge: "linear-gradient(135deg,#f3efe3,#b9d39c 60%,#9cc3e6)", kilde: () => kartverket("topo") },
+  { id: "opentopo", navn: "OpenTopoMap", farge: "linear-gradient(135deg,#e9e3c9,#a8c48a 55%,#c29a6b)",
+    kilde: () => mercator("https://tile.opentopomap.org/{z}/{x}/{y}.png",
+      `${OSM_ATTR}, SRTM · stil © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC BY-SA)`, 17) },
+  { id: "lys", navn: "CARTO lys", farge: "linear-gradient(135deg,#fafafa,#e3e6ea)",
+    kilde: () => mercator("https://{a-d}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
+      `${OSM_ATTR} · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>`) },
+  { id: "mork", navn: "CARTO mørk", farge: "linear-gradient(135deg,#2b2f36,#121417)",
+    kilde: () => mercator("https://{a-d}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
+      `${OSM_ATTR} · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>`) },
+  { id: "ingen", navn: "Ingen", farge: "repeating-linear-gradient(45deg,var(--flate) 0 6px,var(--bg) 6px 12px)", kilde: () => null },
+];
+const bakgrunn = new ol.layer.Tile({ opacity: 0.9 });
+function velgBakgrunn(id) {
+  const b = BAKGRUNNER.find((x) => x.id === id) ?? BAKGRUNNER[0];
+  b.lagret ??= b.kilde();
+  bakgrunn.setSource(b.lagret);
+  bakgrunn.setVisible(!!b.lagret);
+  document.querySelectorAll("#bakgrunner button").forEach((k) => k.setAttribute("aria-checked", String(k.dataset.id === b.id)));
+  try { localStorage.setItem("bakgrunn", b.id); } catch { /* privat modus o.l. */ }
+}
+document.getElementById("bakgrunner").innerHTML = BAKGRUNNER.map((b) =>
+  `<button role="radio" aria-checked="false" data-id="${b.id}"><i style="background:${b.farge}"></i>${esc(b.navn)}</button>`).join("");
+document.querySelectorAll("#bakgrunner button").forEach((k) => k.addEventListener("click", () => velgBakgrunn(k.dataset.id)));
 
 const kart = new ol.Map({
   target: "kart",
@@ -69,9 +97,14 @@ const kart = new ol.Map({
     .extend([new ol.control.ScaleLine({ units: "metric" })]),
 });
 window.kart = kart; // for testing og feilsøking i konsollen
+{
+  let lagret = null;
+  try { lagret = localStorage.getItem("bakgrunn"); } catch { /* ingen lagring */ }
+  velgBakgrunn(lagret ?? "graa");
+}
 
 const mobil = () => window.matchMedia("(max-width: 640px)").matches;
-const tilpass = (ext) => kart.getView().fit(ext, { padding: [20, 20, 20, mobil() ? 20 : 380], duration: 400 });
+const tilpass = (ext) => kart.getView().fit(ext, { padding: [20, 20, 20, mobil() ? 20 : 400], duration: 400 });
 
 // Utsnittet i adressefeltet (#oppløsning/x/y), så en lenke viser samme utsnitt
 function lesAdresse() {
@@ -83,7 +116,7 @@ function lesAdresse() {
   }
   return false;
 }
-if (!lesAdresse()) kart.getView().fit(NORGE, { padding: [20, 20, 20, mobil() ? 20 : 380] });
+if (!lesAdresse()) kart.getView().fit(NORGE, { padding: [20, 20, 20, mobil() ? 20 : 400] });
 kart.on("moveend", () => {
   const v = kart.getView();
   const [x, y] = v.getCenter();
@@ -256,16 +289,18 @@ async function lastData() {
     ["data/nokkeltall.json", "data/topper.geojson", "data/trase.geojson", "data/kommuner_tetthet.geojson"].map(hentJson));
 
   const prosent = (x) => `${tall(x * 100)} %`;
-  const verdier = { topper: tall(nokkel.topper), andel_innen_1km: prosent(nokkel.andel_innen_1km) };
+  const verdier = { topper: tall(nokkel.topper), andel_innen_1km: prosent(nokkel.andel_innen_1km),
+    median_avstand: `${tall(nokkel.median_avstand_m / 1000, 1)} km` };
   document.querySelectorAll("[data-n]").forEach((el) => {
     if (verdier[el.dataset.n]) el.textContent = verdier[el.dataset.n];
   });
 
   // Ett tall og én knapp per analyseområde
   document.getElementById("omrader").innerHTML = nokkel.omrader.map((o, i) => `
-    <div><b>${esc(prosent(o.innen_3t))}</b><span>av ${esc(tall(o.topper))} topper i ${esc(o.navn)} nås innen
-      3 timer fra bilvei (median ${esc(tall(o.median_t, 1))} t)</span>
-      <button class="gaa-til" data-i="${i}">Vis ${esc(o.navn)}</button></div>`).join("");
+    <div class="omrade"><b>${esc(prosent(o.innen_3t))}</b><span class="navn">${esc(o.navn)}</span>
+      <span class="svak">av ${esc(tall(o.topper))} topper nås innen 3 t fra bilvei · median ${esc(tall(o.median_t, 1))} t</span>
+      <div class="maaler" aria-hidden="true"><i style="width:${Number(o.innen_3t) * 100}%"></i></div>
+      <button class="gaa-til" data-i="${i}">Vis i kartet →</button></div>`).join("");
   document.querySelectorAll(".gaa-til").forEach((k) => k.addEventListener("click", () => {
     tilpass(nokkel.omrader[Number(k.dataset.i)].utstrekning);
     if (mobil()) { panel.hidden = true; vis.hidden = false; }
@@ -276,7 +311,7 @@ async function lastData() {
     layers: nokkel.omrader.map((o) => new ol.layer.Image({
       source: new ol.source.ImageStatic({ url: `data/${o.bilde}`, projection: EPSG,
         imageExtent: o.utstrekning, interpolate: false }),
-      opacity: 0.6,
+      opacity: 1,
     })),
   });
   nokkel.omrader.forEach(lesGangtidBilde);
@@ -302,6 +337,10 @@ async function lastData() {
     sett();
     boks.addEventListener("change", sett);
   });
+  const alfa = document.getElementById("flate-alfa");
+  const settAlfa = () => [LAG.gangtid, LAG.tetthet].forEach((l) => l.setOpacity(Number(alfa.value)));
+  alfa.addEventListener("input", settAlfa);
+  settAlfa();
   rute.oppdater();
   kart.once("rendercomplete", () => { document.body.dataset.klar = "1"; });
   kart.render();
@@ -505,3 +544,11 @@ const vis = document.getElementById("vis");
 document.getElementById("lukk").addEventListener("click", () => { panel.hidden = true; vis.hidden = false; });
 vis.addEventListener("click", () => { panel.hidden = false; vis.hidden = true; });
 if (mobil()) { panel.hidden = true; vis.hidden = false; }
+
+// ---------- faner ----------
+function visFane(navn) {
+  document.querySelectorAll(".faner button").forEach((k) => k.setAttribute("aria-selected", String(k.dataset.fane === navn)));
+  document.querySelectorAll("section[data-fane]").forEach((f) => { f.hidden = f.dataset.fane !== navn; });
+  document.querySelector(".innhold").scrollTop = 0;
+}
+document.querySelectorAll(".faner button").forEach((k) => k.addEventListener("click", () => visFane(k.dataset.fane)));

@@ -18,39 +18,95 @@
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tekst);
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 #kart { position: absolute; inset: 0; }
-#panel { position: absolute; top: 12px; left: 12px; bottom: 12px; width: 340px; overflow-y: auto;
-  background: var(--bg); border: 1px solid var(--linje); border-radius: 10px; padding: 16px 18px;
-  box-shadow: 0 4px 18px rgba(0,0,0,.15); z-index: 2; }
-#panel h1 { font-size: 20px; margin: 0 0 6px; }
-#panel h2 { font-size: 13px; margin: 16px 0 6px; color: var(--svak); text-transform: uppercase; letter-spacing: .04em; }
-.ingress { margin: 0 0 12px; color: var(--svak); }
-.tall { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tall div { background: var(--flate); border-radius: 8px; padding: 8px 10px; }
-.tall b { display: block; font-size: 24px; }
-.tall span { font-size: 12px; color: var(--svak); display: block; }
-.tall .hel { grid-column: 1 / -1; }
-.gaa-til { margin-top: 6px; border: 1px solid var(--linje); background: var(--bg); color: var(--tekst);
-  border-radius: 6px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+#panel { position: absolute; top: 12px; left: 12px; bottom: 12px; width: 360px; display: flex; flex-direction: column;
+  background: var(--bg); border: 1px solid var(--linje); border-radius: 14px; overflow: clip;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18); z-index: 2; }
+#panel[hidden] { display: none; }
+.hode { padding: 16px 18px 0; border-bottom: 1px solid var(--linje); flex: none; }
+.overtittel { margin: 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--aksent); font-weight: 600; }
+#panel h1 { font-size: 22px; margin: 2px 0 6px; letter-spacing: -.01em; }
+.ingress { margin: 0 0 12px; color: var(--svak); font-size: 13px; }
+.faner { display: flex; gap: 2px; margin: 0 -6px; }
+.faner button { flex: 1; border: 0; background: none; color: var(--svak); font: inherit; font-weight: 600; font-size: 13px;
+  padding: 9px 4px 10px; cursor: pointer; border-bottom: 2px solid transparent; }
+.faner button:hover { color: var(--tekst); }
+.faner button[aria-selected="true"] { color: var(--tekst); border-bottom-color: var(--aksent); }
+.innhold { overflow-y: auto; padding: 4px 18px 18px; flex: 1; }
+#panel h2 { font-size: 11px; margin: 18px 0 8px; color: var(--svak); text-transform: uppercase; letter-spacing: .06em; }
+#panel h3 { font-size: 14px; margin: 0 0 4px; }
+.tall { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.tall div { background: var(--flate); border-radius: 10px; padding: 10px 12px; }
+.tall b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tall span { font-size: 12px; color: var(--svak); display: block; margin-top: 2px; }
+.omrader { display: grid; gap: 8px; }
+.omrade { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center;
+  border: 1px solid var(--linje); border-radius: 10px; padding: 10px 12px; }
+.omrade b { font-size: 26px; grid-row: span 2; font-variant-numeric: tabular-nums; }
+.omrade .navn { font-weight: 600; }
+.omrade span.svak { font-size: 12px; }
+.omrade .maaler { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--flate); overflow: hidden; margin-top: 6px; }
+.omrade .maaler i { display: block; height: 100%; background: #7fb069; }
+.gaa-til { grid-column: 1 / -1; justify-self: start; margin-top: 6px; border: 1px solid var(--linje); background: var(--bg);
+  color: var(--tekst); border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+.gaa-til:hover { border-color: var(--aksent); color: var(--aksent); }
+.funn { margin: 0; padding-left: 20px; }
+.funn li { margin: 0 0 10px; color: var(--svak); font-size: 13px; }
+.funn li b { color: var(--tekst); display: block; }
+.forventning { background: var(--flate); border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
+.forventning h3 { font-size: 13px !important; }
+.forventning table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.forventning th { text-align: right; font-size: 11px; color: var(--svak); font-weight: 600; }
+.forventning td { padding: 3px 0; border-top: 1px solid var(--linje); }
+.forventning td + td { text-align: right; font-variant-numeric: tabular-nums; width: 56px; }
+.forventning td:last-child { font-weight: 700; }
+.bakgrunner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.bakgrunner button { border: 1px solid var(--linje); background: var(--bg); color: var(--tekst); border-radius: 10px;
+  padding: 0 0 6px; font-size: 11.5px; cursor: pointer; overflow: hidden; text-align: center; line-height: 1.2; }
+.bakgrunner button i { display: block; height: 34px; margin-bottom: 5px; }
+.bakgrunner button[aria-checked="true"] { border-color: var(--aksent); box-shadow: 0 0 0 1px var(--aksent); font-weight: 600; }
+.lag { position: relative; border: 1px solid var(--linje); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
+.tegnforklaring { margin: 6px 0 0 44px; }
+.lag:has(input:not(:checked)) .tegnforklaring { display: none; }
+.bryter { position: relative; display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 500; }
+.bryter input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bryter span { flex: none; width: 34px; height: 20px; border-radius: 10px; background: var(--linje); position: relative; transition: background .15s; }
+.bryter span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); transition: transform .15s; }
+.bryter input:checked + span { background: var(--aksent); }
+.bryter input:checked + span::after { transform: translateX(14px); }
+.bryter input:focus-visible + span { outline: 2px solid var(--aksent); outline-offset: 2px; }
+.glider { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--svak); margin-top: 8px; }
+.glider input { accent-color: var(--aksent); }
+.tips { background: var(--flate); border-radius: 10px; padding: 8px 10px; font-size: 12px; color: var(--svak); margin-top: 14px; }
+.steg { list-style: none; counter-reset: steg; margin: 14px 0 0; padding: 0; }
+.steg li { counter-increment: steg; position: relative; padding: 0 0 12px 34px; border-left: 2px solid var(--linje); margin-left: 11px; }
+.steg li:last-child { border-left-color: transparent; }
+.steg li::before { content: counter(steg); position: absolute; left: -12px; top: -2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--aksent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.steg p { margin: 0; font-size: 13px; color: var(--svak); }
+.formel { white-space: nowrap; color: var(--tekst); font-weight: 600; }
+.punkt { margin: 0; padding-left: 18px; font-size: 13px; color: var(--svak); }
+.punkt li { margin-bottom: 4px; }
+.ansvar { border-left: 3px solid var(--aksent); background: var(--flate); border-radius: 0 10px 10px 0; padding: 10px 12px; margin-top: 14px; }
+.ansvar h3 { color: var(--aksent); }
+.ansvar p { margin: 0; font-size: 13px; }
 .svak { color: var(--svak); font-size: 12px; }
-label { display: flex; gap: 8px; align-items: center; padding: 2px 0; cursor: pointer; }
 .tegn { list-style: none; margin: 0; padding: 0; }
-.tegn li { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 1px 0; }
+.tegn li { display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 1px 0; }
 .tegn.rad { display: flex; flex-wrap: wrap; gap: 2px 10px; }
 .sirkel { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; border: 1px solid rgba(0,0,0,.35); }
 .sirkel.flagg { background: transparent; border: 2px solid var(--tekst); }
-.rute-flate { width: 14px; height: 10px; display: inline-block; flex: none; }
+.rute-flate { width: 14px; height: 10px; display: inline-block; flex: none; border-radius: 2px; }
 .strek { width: 22px; height: 0; display: inline-block; flex: none; }
 .strek.trase { border-top: 3px dashed var(--aksent); }
 .strek.rute { border-top: 1.5px solid #7a4a1d; }
 .strek.rute.umerket { border-top-style: dashed; }
-details { margin-top: 14px; border-top: 1px solid var(--linje); padding-top: 10px; }
-summary { cursor: pointer; font-weight: 600; }
-.ansvar summary { color: var(--aksent); }
-.kilder { font-size: 12px; color: var(--svak); }
-#lukk { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 22px;
+.kilder { font-size: 12px; }
+#lukk { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 22px;
   color: var(--svak); cursor: pointer; line-height: 1; }
-#vis { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 8px 12px; border-radius: 8px;
-  border: 1px solid var(--linje); background: var(--bg); color: var(--tekst); font-weight: 600; cursor: pointer; }
+#vis { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--linje); background: var(--bg); color: var(--tekst); font-weight: 600; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15); }
 .feil { background: #fde8ee; color: #9b1c4a; border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; }
 /* OpenLayers-kontroller: zoom oppe til høyre (panelet ligger til venstre), målestokk nede til høyre */
 .ol-zoom { top: 12px; left: auto; right: 12px; }
@@ -75,6 +131,6 @@ summary { cursor: pointer; font-weight: 600; }
   line-height: 1; color: #5b6673; cursor: pointer; }
 @media (max-width: 640px) {
   /* På mobil er panelet skjult til man trykker på knappen, og dekker da hele skjermen */
-  #panel { top: 8px; left: 8px; right: 8px; bottom: 8px; width: auto; padding: 14px 16px; }
-  .tall b { font-size: 20px; }
+  #panel { top: 8px; left: 8px; right: 8px; bottom: 8px; width: auto; }
+  .tall b, .omrade b { font-size: 22px; }
 }
