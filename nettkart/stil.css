@@ -97,11 +97,6 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tekst)
 .sirkel { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; border: 1px solid rgba(0,0,0,.35); }
 .sirkel.flagg { background: transparent; border: 2px solid var(--tekst); }
 .rute-flate { width: 14px; height: 10px; display: inline-block; flex: none; border-radius: 2px; }
-.trekant { width: 0; height: 0; display: inline-block; flex: none; border-left: 7px solid transparent;
-  border-right: 7px solid transparent; border-bottom: 12px solid #1d2530; position: relative; }
-.trekant::after { content: ""; position: absolute; left: -4.5px; top: 3.5px; border-left: 4.5px solid transparent;
-  border-right: 4.5px solid transparent; border-bottom: 7.5px solid #fff; }
-.trekant.mangler::after { border-bottom-color: #f08c00; }
 .strek { width: 22px; height: 0; display: inline-block; flex: none; }
 .strek.trase { border-top: 3px dashed var(--aksent); }
 .strek.rute { border-top: 1.5px solid #7a4a1d; }

@@ -143,22 +143,6 @@ function toppStil(f, res) {
   }
   return stilBuffer.get(nokkel);
 }
-// Det gamle toppsettet (2 997, ukjent opphav): trekant, hvit når en ny topp ligger innen 300 m, oransje ellers
-function gammelStil(f, res) {
-  const funnet = Number(f.get("funnet")) === 1;
-  const r = radius(res) + 1.5;
-  const nokkel = `g|${funnet}|${r}`;
-  if (!stilBuffer.has(nokkel)) {
-    stilBuffer.set(nokkel, new ol.style.Style({
-      image: new ol.style.RegularShape({
-        points: 3, radius: r + 1, fill: new ol.style.Fill({ color: funnet ? "rgba(255,255,255,.85)" : "#f08c00" }),
-        stroke: new ol.style.Stroke({ color: "#1d2530", width: 1.3 }),
-      }),
-      zIndex: funnet ? 0 : 1,
-    }));
-  }
-  return stilBuffer.get(nokkel);
-}
 // Navn i eget lag med declutter, så etiketter som kolliderer skjules i stedet for å overlappe
 const navnStil = (f, res) => new ol.style.Style({
   text: new ol.style.Text({
@@ -297,21 +281,6 @@ function gangtidBand(x, y) {
 async function lastData() {
   const [nokkel, topper, trase, kommuner] = await Promise.all(
     ["data/nokkeltall.json", "data/topper.geojson", "data/trase.geojson", "data/kommuner_tetthet.geojson"].map(hentJson));
-  // Det gamle toppsettet lastes først når laget slås på
-  LAG.gammel = new ol.layer.Vector({ source: new ol.source.Vector(), style: gammelStil, visible: false });
-  let gammelLastet = false;
-  LAG.gammel.on("change:visible", async () => {
-    if (!LAG.gammel.getVisible() || gammelLastet) return;
-    gammelLastet = true;
-    try {
-      LAG.gammel.getSource().addFeatures(geojson.readFeatures(await hentJson("data/topper_gammel.geojson")));
-    } catch (err) { console.error(err); gammelLastet = false; }
-  });
-  const gammelTekst = document.getElementById("gammel-tall");
-  if (gammelTekst && nokkel.gammel_topper) {
-    gammelTekst.textContent = `${tall(nokkel.gammel_funnet)} av ${tall(nokkel.gammel_topper)} (${
-      tall(100 * nokkel.gammel_funnet / nokkel.gammel_topper)} %) har en ny topp innen ${tall(nokkel.gammel_treff_m)} m.`;
-  }
 
   const prosent = (x) => `${tall(x * 100)} %`;
   const verdier = { topper: tall(nokkel.topper), andel_innen_1km: prosent(nokkel.andel_innen_1km),
@@ -353,7 +322,7 @@ async function lastData() {
     image: new ol.style.Circle({ radius: 6, fill: new ol.style.Fill({ color: "rgba(194,24,107,.25)" }),
       stroke: new ol.style.Stroke({ color: "#c2186b", width: 2 }) }),
   }) });
-  for (const id of ["tetthet", "gangtid", "fotrute", "trase", "topper", "gammel", "navn", "markor"]) kart.addLayer(LAG[id]);
+  for (const id of ["tetthet", "gangtid", "fotrute", "trase", "topper", "navn", "markor"]) kart.addLayer(LAG[id]);
 
   document.querySelectorAll("[data-lag]").forEach((boks) => {
     // Navnelaget følger toppene
@@ -399,16 +368,10 @@ function toppHtml(p) {
   const flagg = Number(p.flagg) === 1
     ? `<div class="merk">Usikker posisjon: toppunktet i høydemodellen ligger ${esc(tall(p.flytting_m))} m
        fra navnet i SSR. Navnet kan gjelde en annen topp.</div>` : "";
-  const gml = harVerdi(p.gammel_m)
-    ? `<div class="svak">Nærmeste topp i det gamle toppsettet: ${esc(tall(p.gammel_m))} m unna</div>` : "";
   return `<h3>${esc(p.navn)}</h3><div>${esc(tall(p.hoyde))} moh. (høydemodell) · ${esc(p.fylke)}</div>
-    <div>Nærmeste fotrute: <b>${esc(tall(p.avstand_m / 1000, 1))} km</b> i luftlinje</div>${gang}${flagg}${gml}
+    <div>Nærmeste fotrute: <b>${esc(tall(p.avstand_m / 1000, 1))} km</b> i luftlinje</div>${gang}${flagg}
     <p class="svak">Klikk ved siden av toppen for punktinfo (eiendom, adresse, koordinater).</p>`;
 }
-const gammelHtml = (p) => `<div class="svak">Gammelt toppsett (2 997)</div><h3>${esc(p.navn)}</h3>
-  <div>${esc(tall(p.hoyde))} moh. (oppgitt i det gamle datasettet)</div>
-  <div>Nærmeste nye topp: <b>${esc(p.ny_navn)} ${esc(tall(p.ny_hoyde))} moh.</b>, ${esc(tall(p.ny_m))} m unna</div>
-  ${Number(p.funnet) === 1 ? "" : `<div class="merk">Ingen ny topp innen 300 m</div>`}`;
 const traseHtml = (p) => `<h3>Trasé-forslag: ${esc(p.navn)}</h3>
   <div>${esc(p.omrade)} · ${esc(p.kommune)}</div>
   <div>Gangtid i dag ${esc(tall(p.gangtid_naa_t, 1))} t, med ny sti ${esc(tall(p.ny_gangtid_t, 1))} t</div>
@@ -541,7 +504,7 @@ function treff(pixel) {
   let funnet = null;
   const finn = (filter, tol) => kart.forEachFeatureAtPixel(pixel, (f, lag) => { funnet = { f, lag }; return true; },
     { hitTolerance: tol, layerFilter: filter });
-  finn((l) => l === LAG.topper || l === LAG.gammel || l === LAG.trase, 4);
+  finn((l) => l === LAG.topper || l === LAG.trase, 4);
   if (!funnet) finn((l) => LAG.fotruteLag?.includes(l), 3);
   return funnet;
 }
@@ -553,7 +516,6 @@ kart.on("singleclick", (e) => {
   LAG.markor.getSource().clear();
   const p = t.f.getProperties();
   if (t.lag === LAG.topper) visBoble(toppHtml(p), t.f.getGeometry().getCoordinates());
-  else if (t.lag === LAG.gammel) visBoble(gammelHtml(p), t.f.getGeometry().getCoordinates());
   else if (t.lag === LAG.trase) visBoble(traseHtml(p), e.coordinate);
   else visBoble(ruteHtml(p), e.coordinate);
 });

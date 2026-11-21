@@ -1,9 +1,8 @@
 """Steg 8: data til nettkartet (statiske filer, beslutning Q18).
 
 Skriver til nettkart/data/:
-- topper.geojson (EPSG:4326, 5 desimaler ≈ 1 m): alle toppene (SSR + høydemodell) med avstand til fotrute,
-  fylke, posisjonsflagg, avstand til nærmeste gamle topp og modellert gangtid der toppen ligger i et analyseområde
-- topper_gammel.geojson: det gamle datasettet (2 997 topper, ukjent opphav) med nærmeste nye topp, til sammenligning
+- topper.geojson (EPSG:4326, 5 desimaler ≈ 1 m): alle 2 997 topper med avstand til fotrute, fylke,
+  posisjonsflagg og modellert gangtid der toppen ligger i et analyseområde
 - gangtid_<område>.png: gangtidsbånd 1–5 t som fargebilde i UTM 33 (40 m), ett per område.
   Som GeoJSON ble båndene 16 MB for Jotunheimen alene.
 - trase.geojson: trasé-forslagene i alle områdene
@@ -21,7 +20,6 @@ ROT = Path(__file__).resolve().parents[1]
 DATA = ROT / "data"
 UT = ROT / "nettkart" / "data"
 OMRADER = {"jotunheimen": "Jotunheimen", "setesdal": "Setesdalsheiene"}  # se omrader.py
-GAMMEL_TREFF_M = 300  # gammel topp regnes som funnet når en ny topp ligger innen 300 m (samme grense som steg 4)
 
 
 def skriv(gdf: gpd.GeoDataFrame, navn: str) -> None:
@@ -81,7 +79,7 @@ def main() -> None:
     omrader = [o for o in OMRADER if (DATA / o / "gangtid_sammendrag.json").exists()]
     topper = gpd.read_parquet(DATA / "topper_4326.parquet")[["fid", "navn", "hoyde", "geometry"]]
     avst = pd.read_parquet(DATA / "topp_avstand.parquet", columns=["fid", "alle_m", "fylke"])
-    kontroll = pd.read_parquet(DATA / "toppkontroll.parquet", columns=["fid", "flytting_m", "flagg", "gammel_m"])
+    kontroll = pd.read_parquet(DATA / "toppkontroll.parquet", columns=["fid", "flytting_m", "flagg"])
     # Gangtid fra hvert område, bare for topper i områdets kjerne (omrader.py)
     gang = pd.concat([
         pd.read_parquet(DATA / o / "topper_gangtid.parquet", columns=["fid", "gangtid_t", "i_kjerne"])
@@ -92,18 +90,9 @@ def main() -> None:
     t["gangtid_t"] = t["gangtid_t"].round(1)
     # Flagg i kartet: toppunktet i høydemodellen ligger mer enn 200 m fra navnepunktet i SSR (steg 0c)
     t["flagg"] = t["flagg"].fillna(0).astype(int)
-    t["gammel_m"] = t["gammel_m"].round().astype("Int64")
     t = t[["fid", "navn", "hoyde", "fylke", "avstand_m", "gangtid_t", "omrade", "flagg", "flytting_m",
-           "gammel_m", "geometry"]]
+           "geometry"]]
     skriv(t, "topper.geojson")
-
-    # Det gamle datasettet med nærmeste nye topp, så de to kan sammenlignes i kartet (avstand i UTM 33)
-    gml = gpd.read_parquet(DATA / "topper_gammel_4326.parquet")[["fid", "navn", "hoyde", "geometry"]].to_crs(25833)
-    ny = t[["navn", "hoyde", "geometry"]].to_crs(25833).rename(columns={"navn": "ny_navn", "hoyde": "ny_hoyde"})
-    j = gpd.sjoin_nearest(gml, ny, distance_col="ny_m").drop_duplicates("fid")
-    j["ny_m"] = j["ny_m"].round().astype(int)
-    j["funnet"] = (j["ny_m"] <= GAMMEL_TREFF_M).astype(int)
-    skriv(j[["fid", "navn", "hoyde", "ny_m", "ny_navn", "ny_hoyde", "funnet", "geometry"]], "topper_gammel.geojson")
 
     trase, omr_info = [], []
     for o in omrader:
@@ -131,7 +120,6 @@ def main() -> None:
         "andel_innen_1km": a["varianter"]["alle"]["andel_innen"]["1000"],
         "median_avstand_m": a["varianter"]["alle"]["median_m"],
         "flaggede_posisjoner": int(t["flagg"].sum()),
-        "gammel_topper": int(len(j)), "gammel_funnet": int(j["funnet"].sum()), "gammel_treff_m": GAMMEL_TREFF_M,
         "omrader": omr_info,
     }
     (UT / "nokkeltall.json").write_text(json.dumps(nokkel, ensure_ascii=False), encoding="utf-8")
