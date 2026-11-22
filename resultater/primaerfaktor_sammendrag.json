@@ -1,0 +1,110 @@
+{
+  "kilde": "Copernicus DEM GLO-30, vindu 5/15/40 km, morfologisk rekonstruksjon",
+  "topper": 10569,
+  "eksakt": 10522,
+  "radius_km": {
+    "5": 9521,
+    "15": 786,
+    "40": 262
+  },
+  "median_primaer_m": 53.6,
+  "per_grense": {
+    "0": {
+      "topper": 10569,
+      "andel_rute_innen_1km": 0.2274,
+      "median_avstand_m": 2526
+    },
+    "10": {
+      "topper": 9467,
+      "andel_rute_innen_1km": 0.224,
+      "median_avstand_m": 2539
+    },
+    "20": {
+      "topper": 8328,
+      "andel_rute_innen_1km": 0.222,
+      "median_avstand_m": 2557
+    },
+    "30": {
+      "topper": 7253,
+      "andel_rute_innen_1km": 0.2148,
+      "median_avstand_m": 2624
+    },
+    "50": {
+      "topper": 5549,
+      "andel_rute_innen_1km": 0.2063,
+      "median_avstand_m": 2690
+    },
+    "100": {
+      "topper": 3377,
+      "andel_rute_innen_1km": 0.1895,
+      "median_avstand_m": 2813
+    },
+    "150": {
+      "topper": 2279,
+      "andel_rute_innen_1km": 0.1773,
+      "median_avstand_m": 2829
+    }
+  },
+  "storst": [
+    {
+      "navn": "Jiehkkevárri",
+      "hoyde": 1830,
+      "primaer_m": 1732.8,
+      "eksakt": false
+    },
+    {
+      "navn": "Store Lenangstinden",
+      "hoyde": 1588,
+      "primaer_m": 1538.9,
+      "eksakt": true
+    },
+    {
+      "navn": "Oksskolten / Uktsiesnjurhtjien åejjie",
+      "hoyde": 1911,
+      "primaer_m": 1378.2,
+      "eksakt": false
+    },
+    {
+      "navn": "Skårasalen",
+      "hoyde": 1532,
+      "primaer_m": 1371.6,
+      "eksakt": true
+    },
+    {
+      "navn": "Stortoppen",
+      "hoyde": 2282,
+      "primaer_m": 1343.0,
+      "eksakt": false
+    },
+    {
+      "navn": "Kvitegga",
+      "hoyde": 1697,
+      "primaer_m": 1307.7,
+      "eksakt": true
+    },
+    {
+      "navn": "Smørskredtindane",
+      "hoyde": 1611,
+      "primaer_m": 1282.1,
+      "eksakt": true
+    },
+    {
+      "navn": "Langlitinden",
+      "hoyde": 1266,
+      "primaer_m": 1265.9,
+      "eksakt": true
+    },
+    {
+      "navn": "Lille Russetinden",
+      "hoyde": 1520,
+      "primaer_m": 1259.0,
+      "eksakt": true
+    },
+    {
+      "navn": "Stortinden / Gobigáisi",
+      "hoyde": 1314,
+      "primaer_m": 1234.6,
+      "eksakt": true
+    }
+  ]
+}

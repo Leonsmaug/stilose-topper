@@ -1,11 +1,11 @@
 {
-  "topper": 10569,
-  "flytting_median_m": 38,
-  "flytting_p90_m": 282,
-  "flagg_over_200m": 1785,
+  "topper": 7253,
+  "flytting_median_m": 37,
+  "flytting_p90_m": 188,
+  "flagg_over_200m": 676,
   "overture_topper": 5619,
-  "ssr_topper_med_overture_innen_200m": 0.3467,
-  "overture_topper_med_ssr_innen_200m": 0.6567,
+  "ssr_topper_med_overture_innen_200m": 0.4384,
+  "overture_topper_med_ssr_innen_200m": 0.5722,
   "overture_uten_ssr_eksempler": [
     {
       "navn": NaN,
@@ -36,12 +36,12 @@
       "ele": 1001.0
     },
     {
-      "navn": "Rustfjellhei",
-      "ele": 1056.0
+      "navn": "Høgfjellet",
+      "ele": 1009.0
     },
     {
-      "navn": "Varrelatjnja",
-      "ele": 1028.0
+      "navn": "Andfjellet",
+      "ele": 1202.0
     },
     {
       "navn": "Kvithovd",
@@ -49,9 +49,9 @@
     }
   ],
   "hoyde_mot_overture_median_m": -3.0,
-  "hoyde_mot_overture_abs_over_50m": 57,
+  "hoyde_mot_overture_abs_over_50m": 50,
   "gamle_topper": 2997,
-  "gamle_med_ny_innen_300m": 0.8465,
+  "gamle_med_ny_innen_300m": 0.7171,
   "gamle_uten_ny_eksempler": [
     {
       "navn": "Nona",
@@ -62,40 +62,40 @@
       "hoyde": 1001
     },
     {
+      "navn": "Nylsfjellet",
+      "hoyde": 1017
+    },
+    {
+      "navn": "Syndisfjellet",
+      "hoyde": 1117
+    },
+    {
       "navn": "Kalklavtinden",
       "hoyde": 1002
     },
     {
-      "navn": "Veslfjellkyrkja",
-      "hoyde": 1365
+      "navn": "Rennefjellet",
+      "hoyde": 1149
     },
     {
-      "navn": "Skjellhovden",
-      "hoyde": 1227
+      "navn": "Veofjellet",
+      "hoyde": 1328
     },
     {
-      "navn": "Kvanntjønnfjellet",
-      "hoyde": 1000
+      "navn": "Skyttarpiggen",
+      "hoyde": 1411
     },
     {
-      "navn": "Sála",
-      "hoyde": 1138
+      "navn": "Høganipa",
+      "hoyde": 1028
     },
     {
       "navn": "Buanosi",
       "hoyde": 1416
-    },
-    {
-      "navn": "Kvasstinden",
-      "hoyde": 1011
-    },
-    {
-      "navn": "Ruksesvárri",
-      "hoyde": 1188
     }
   ],
   "hoyde_ny_minus_gammel_median_m": -3.0,
-  "andel_innen_1km_toppunkt": 0.2274,
-  "andel_innen_1km_navnepunkt": 0.2298,
-  "bytter_klasse_1km": 136
+  "andel_innen_1km_toppunkt": 0.2148,
+  "andel_innen_1km_navnepunkt": 0.2156,
+  "bytter_klasse_1km": 56
 }

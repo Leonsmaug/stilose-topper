@@ -152,6 +152,7 @@ def main() -> None:
     if not gammel.exists():
         shutil.copy(DATA / "topper_4326.parquet", gammel)
     ut.to_parquet(DATA / "topper_4326.parquet")
+    ut.to_parquet(DATA / "topper_alle_4326.parquet")  # steg 0f filtrerer topper_4326 på primærfaktor
 
     s = {
         "kilde": "SSR (ws.geonorge.no/stedsnavn/v1, hentet " + pd.Timestamp.now().strftime("%Y-%m-%d") + ")"

@@ -1,0 +1,40 @@
+{
+  "omrade": "setesdal",
+  "topper": 1676,
+  "copernicus_minus_dtm10_median_m": -0.5,
+  "abs_avvik_median_m": 3.0,
+  "abs_avvik_p90_m": 19.6,
+  "hoyde_copernicus_minus_dtm10_median_m": -1.5,
+  "samme_side_av_grense": {
+    "10": {
+      "andel_enige": 0.913,
+      "over_i_dtm10": 1536,
+      "over_i_copernicus": 1511
+    },
+    "20": {
+      "andel_enige": 0.898,
+      "over_i_dtm10": 1365,
+      "over_i_copernicus": 1344
+    },
+    "30": {
+      "andel_enige": 0.884,
+      "over_i_dtm10": 1134,
+      "over_i_copernicus": 1151
+    },
+    "50": {
+      "andel_enige": 0.896,
+      "over_i_dtm10": 828,
+      "over_i_copernicus": 830
+    },
+    "100": {
+      "andel_enige": 0.937,
+      "over_i_dtm10": 401,
+      "over_i_copernicus": 405
+    },
+    "150": {
+      "andel_enige": 0.97,
+      "over_i_dtm10": 210,
+      "over_i_copernicus": 211
+    }
+  }
+}

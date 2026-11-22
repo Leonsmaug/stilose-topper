@@ -1,6 +1,6 @@
 # Stiløse topper
 
-Prosjektoppgave i IS-930 Geografisk IT og KI (UiA, høsten 2026). Hvor langt er det fra Norges 10 569 navngitte
+Prosjektoppgave i IS-930 Geografisk IT og KI (UiA, høsten 2026). Hvor langt er det fra Norges 7 253 navngitte
 topper over 1 000 moh. til nærmeste merkede fotrute i Turrutebasen, og hvor lang tid tar det å gå dit fra bilvei?
 
 **Nettkart (prototype):** `nettkart/` publiseres på Cloudflare Pages. Bare statiske filer, ingen database.
@@ -10,24 +10,27 @@ topper over 1 000 moh. til nærmeste merkede fotrute i Turrutebasen, og hvor lan
 Toppene bygges fra Sentralt stedsnavnregister (SSR, Kartverket, CC BY 4.0) og Copernicus DEM GLO-30 (steg 0b og 0c):
 alle aktive navn av typen fjell, topp, høyde, haug eller ås som har en topp over 1 000 moh. i høydemodellen innen
 300 m (600 m når terrenget stiger ut til 300 m). Toppunktet flyttes dit, og navn på samme toppunkt slås sammen.
-Resultatet er 10 569 topper (hentet 20.11.2026). Et eldre datasett med 2 997 topper og ukjent opphav brukes bare
+Resultatet er 10 569 topper (hentet 20.11.2026). Av dem har 7 253 primærfaktor på minst 30 m (steg 0d og 0f),
+og bare de er med i analysen. Primærfaktoren er regnet fra Copernicus med morfologisk rekonstruksjon og kontrollert
+mot DTM 10 i Jotunheimen og Setesdal (steg 0e): median avvik 3 m, nesten samme antall over 30 m, men 9–12 % av
+enkelttoppene havner på hver sin side av grensen. Et eldre datasett med 2 997 topper og ukjent opphav brukes bare
 som kontroll, sammen med OpenStreetMap-toppene i Overture Maps (steg 4 og 4b).
 
-## Hovedfunn (20.11.2026)
+## Hovedfunn (22.11.2026, topper med primærfaktor ≥ 30 m)
 
 | | Resultat |
 |---|---|
-| Topper med fotrute innen 1 km i luftlinje | 23 % (av 10 569) |
-| Median avstand til fotrute | 2,5 km |
-| Flest topper uten rute innen 1 km | Innlandet (1 940) |
-| Høyest andel uten rute (fylker med mange topper) | Nordland (93 %) |
-| Jotunheimen (seks kommuner, 1 012 topper) innen 3 t fra bilvei | 56 % (median 2,7 t) |
-| Setesdalsheiene (1 135 topper) innen 3 t fra bilvei | 69 % (median 2,3 t; Valle 67 %, Bykle 66 %) |
+| Topper med fotrute innen 1 km i luftlinje | 21 % (av 7 253; 23 % av alle 10 569 uten krav til primærfaktor) |
+| Median avstand til fotrute | 2,6 km |
+| Flest topper uten rute innen 1 km | Innlandet (1 228) |
+| Høyest andel uten rute (fylker med mange topper) | Nordland (92 %) |
+| Jotunheimen (seks kommuner, 679 topper) innen 3 t fra bilvei | 51 % (median 3,0 t) |
+| Setesdalsheiene (753 topper) innen 3 t fra bilvei | 67 % (median 2,4 t; Valle 61 %, Bykle 60 %) |
 | Trasé-forslag, tidsgevinst | Jotunheimen 2,1–2,7 t, Setesdalsheiene 2,1–2,5 t per topp |
 | Fotrutetetthet, median for 357 kommuner | 17,6 km per 100 km² (Valle 17,4, Bykle 14,7, Lom 16,4) |
-| Samvariasjon tetthet og andel topper innen 1 km (Spearman, kommuner med ≥ 10 topper) | 0,73 |
-| OSM-topper (Overture) med SSR-topp innen 200 m / SSR-topper med OSM-topp innen 200 m | 66 % / 35 % |
-| Gamle topper (2 997) som finnes igjen innen 300 m | 85 % |
+| Samvariasjon tetthet og andel topper innen 1 km (Spearman, kommuner med ≥ 10 topper) | 0,72 |
+| OSM-topper (Overture) med SSR-topp innen 200 m / SSR-topper med OSM-topp innen 200 m | 57 % / 44 % |
+| Gamle topper (2 997) som finnes igjen innen 300 m | 72 % (85 % uten krav til primærfaktor) |
 
 Detaljer i `resultater/*.json` og figurer i `figurer/`.
 
@@ -37,6 +40,9 @@ Detaljer i `resultater/*.json` og figurer i `figurer/`.
 |---|---|
 | `00b_hent_ssr_topper.py` | Fjell, topper, høyder, hauger og åser fra SSR (ws.geonorge.no), kommune for kommune |
 | `00c_topper_fra_ssr.py` | Toppdatasettet: toppunkt og høyde fra Copernicus, utvalg ≥ 1 000 moh., sammenslåing |
+| `00d_primaerfaktor.py` | Primærfaktor per topp fra Copernicus (rekonstruksjon i vindu på 5/15/40 km) |
+| `00e_primaerfaktor_dtm10.py` | Kontroll av primærfaktoren mot DTM 10 i ett analyseområde |
+| `00f_filtrer_primaer.py` | Beholder toppene med primærfaktor ≥ 30 m (alle ligger i `topper_alle_4326.parquet`) |
 | `00_hent_wfs.py` | Henter Fotrute og RuteInfoPunkt fra Turrutebasen-WFS (Kartverket) |
 | `01_les_fotruter.py` | GML til GeoParquet, ett segment per rad |
 | `02_topologi.py` | Topologi: delnett etter snappetoleranse, T-kryss uten node |

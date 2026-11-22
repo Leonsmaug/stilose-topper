@@ -1,0 +1,21 @@
+{
+  "grense_m": 30,
+  "alle": 10569,
+  "beholdt": 7253,
+  "tatt_ut": 3316,
+  "per_type": {
+    "Fjell": 4912,
+    "Topp": 1472,
+    "Haug": 418,
+    "Ås": 256,
+    "Høyde": 195
+  },
+  "tatt_ut_per_type": {
+    "Fjell": 1482,
+    "Haug": 692,
+    "Topp": 574,
+    "Høyde": 305,
+    "Ås": 263
+  },
+  "flagg_beholdt": 676
+}

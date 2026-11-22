@@ -1,7 +1,7 @@
 {
-  "kandidater": 347,
-  "beregnet": 304,
-  "gevinst_median_t": 1.18,
+  "kandidater": 247,
+  "beregnet": 221,
+  "gevinst_median_t": 1.15,
   "forslag": [
     {
       "fid": 2182,
@@ -28,18 +28,6 @@
       "stigning_m": 585.8
     },
     {
-      "fid": 1796,
-      "navn": "Urdenosi",
-      "hoyde": 1489,
-      "kommune": "Tokke",
-      "gangtid_naa_t": 6.11,
-      "ny_gangtid_t": 3.74,
-      "gevinst_t": 2.37,
-      "ny_sti_t": 3.6,
-      "ny_sti_km": 11.34,
-      "stigning_m": 628.98
-    },
-    {
       "fid": 6646,
       "navn": "Reinsstølheia",
       "hoyde": 1149,
@@ -62,6 +50,18 @@
       "ny_sti_t": 4.94,
       "ny_sti_km": 16.09,
       "stigning_m": 417.0
+    },
+    {
+      "fid": 4417,
+      "navn": "Grønehaugane",
+      "hoyde": 1274,
+      "kommune": "Sauda",
+      "gangtid_naa_t": 5.34,
+      "ny_gangtid_t": 3.25,
+      "gevinst_t": 2.08,
+      "ny_sti_t": 3.23,
+      "ny_sti_km": 9.07,
+      "stigning_m": 816.61
     }
   ]
 }
