@@ -369,6 +369,7 @@ function toppHtml(p) {
     ? `<div class="merk">Usikker posisjon: toppunktet i høydemodellen ligger ${esc(tall(p.flytting_m))} m
        fra navnet i SSR. Navnet kan gjelde en annen topp.</div>` : "";
   return `<h3>${esc(p.navn)}</h3><div>${esc(tall(p.hoyde))} moh. (høydemodell) · ${esc(p.fylke)}</div>
+    ${harVerdi(p.primaer_m) ? `<div class="svak">Primærfaktor ${esc(tall(p.primaer_m))} m (Copernicus 30 m)</div>` : ""}
     <div>Nærmeste fotrute: <b>${esc(tall(p.avstand_m / 1000, 1))} km</b> i luftlinje</div>${gang}${flagg}
     <p class="svak">Klikk ved siden av toppen for punktinfo (eiendom, adresse, koordinater).</p>`;
 }

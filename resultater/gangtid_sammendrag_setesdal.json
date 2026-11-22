@@ -10,101 +10,101 @@
   "startceller": 692598,
   "veier_km_bil": 18380,
   "veier_km_alle_overture": 34809,
-  "topper_kjerne": 1135,
+  "topper_kjerne": 753,
   "andel_innen_t": {
-    "1": 0.1278,
-    "2": 0.4079,
-    "3": 0.6907,
-    "4": 0.8432,
-    "5": 0.9313
+    "1": 0.1076,
+    "2": 0.3732,
+    "3": 0.6667,
+    "4": 0.8353,
+    "5": 0.923
   },
-  "median_t": 2.29,
+  "median_t": 2.4,
   "maks_t": 7.43,
   "uten_verdi": 4,
   "per_kommune": [
     {
       "kommune": "Bygland",
-      "antall": 19,
-      "median": 4.429999828338623,
-      "innen_3t": 0.20999999344348907
+      "antall": 17,
+      "median": 4.440000057220459,
+      "innen_3t": 0.23999999463558197
     },
     {
       "kommune": "Bykle",
-      "antall": 251,
-      "median": 2.25,
-      "innen_3t": 0.6600000262260437
+      "antall": 156,
+      "median": 2.4100000858306885,
+      "innen_3t": 0.6000000238418579
     },
     {
       "kommune": "Etne",
-      "antall": 13,
-      "median": 3.299999952316284,
-      "innen_3t": 0.3799999952316284
+      "antall": 10,
+      "median": 3.190000057220459,
+      "innen_3t": 0.4000000059604645
     },
     {
       "kommune": "Fyresdal",
-      "antall": 23,
-      "median": 1.7899999618530273,
-      "innen_3t": 0.9100000262260437
+      "antall": 18,
+      "median": 1.850000023841858,
+      "innen_3t": 0.8899999856948853
     },
     {
       "kommune": "Gjesdal",
-      "antall": 15,
-      "median": 3.0,
-      "innen_3t": 0.5299999713897705
+      "antall": 13,
+      "median": 2.819999933242798,
+      "innen_3t": 0.6200000047683716
     },
     {
       "kommune": "Hjelmeland",
-      "antall": 42,
-      "median": 2.859999895095825,
-      "innen_3t": 0.5699999928474426
+      "antall": 30,
+      "median": 2.8399999141693115,
+      "innen_3t": 0.6299999952316284
     },
     {
       "kommune": "Sandnes",
-      "antall": 30,
-      "median": 2.3499999046325684,
-      "innen_3t": 0.7300000190734863
+      "antall": 25,
+      "median": 2.359999895095825,
+      "innen_3t": 0.7599999904632568
     },
     {
       "kommune": "Sauda",
-      "antall": 55,
-      "median": 2.8299999237060547,
-      "innen_3t": 0.5299999713897705
+      "antall": 35,
+      "median": 2.6600000858306885,
+      "innen_3t": 0.6299999952316284
     },
     {
       "kommune": "Sirdal",
-      "antall": 55,
-      "median": 2.180000066757202,
-      "innen_3t": 0.6700000166893005
+      "antall": 35,
+      "median": 2.190000057220459,
+      "innen_3t": 0.6600000262260437
     },
     {
       "kommune": "Suldal",
-      "antall": 139,
-      "median": 2.6600000858306885,
-      "innen_3t": 0.6100000143051147
+      "antall": 93,
+      "median": 2.7100000381469727,
+      "innen_3t": 0.5899999737739563
     },
     {
       "kommune": "Tokke",
-      "antall": 62,
-      "median": 2.2699999809265137,
-      "innen_3t": 0.6800000071525574
+      "antall": 40,
+      "median": 2.190000057220459,
+      "innen_3t": 0.6200000047683716
     },
     {
       "kommune": "Ullensvang",
-      "antall": 24,
+      "antall": 18,
       "median": 1.8700000047683716,
       "innen_3t": 1.0
     },
     {
       "kommune": "Valle",
-      "antall": 166,
-      "median": 2.2899999618530273,
-      "innen_3t": 0.6700000166893005
+      "antall": 97,
+      "median": 2.630000114440918,
+      "innen_3t": 0.6100000143051147
     },
     {
       "kommune": "Vinje",
-      "antall": 238,
-      "median": 1.7000000476837158,
-      "innen_3t": 0.8600000143051147
+      "antall": 163,
+      "median": 1.8300000429153442,
+      "innen_3t": 0.8299999833106995
     }
   ],
   "lengst_unna": [
@@ -163,10 +163,10 @@
       "gangtid_t": 6.639999866485596
     },
     {
-      "navn": "Finnekammen",
-      "hoyde": 1332,
+      "navn": "Hytteknutane",
+      "hoyde": 1137,
       "kommune": "Valle",
-      "gangtid_t": 6.619999885559082
+      "gangtid_t": 6.420000076293945
     }
   ]
 }

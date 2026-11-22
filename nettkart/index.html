@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stiløse topper</title>
-<meta name="description" content="Hvor langt er det fra Norges 10 569 navngitte topper over 1 000 moh. til nærmeste merkede fotrute? Prototype for IS-930.">
+<meta name="description" content="Hvor langt er det fra Norges 7 253 navngitte topper over 1 000 moh. til nærmeste merkede fotrute? Prototype for IS-930.">
 <link rel="stylesheet" href="vendor/ol/ol.css">
 <link rel="stylesheet" href="stil.css">
 </head>
@@ -16,7 +16,7 @@
     <button id="lukk" aria-label="Skjul panelet" title="Skjul panelet">×</button>
     <p class="overtittel">IS-930 · prototype</p>
     <h1>Stiløse topper</h1>
-    <p class="ingress">Hvor langt er det fra Norges <span data-n="topper">10 569</span> navngitte topper over 1 000 moh. til
+    <p class="ingress">Hvor langt er det fra Norges <span data-n="topper">7 253</span> navngitte topper over 1 000 moh. til
       nærmeste fotrute i Turrutebasen, og hvor lang tid tar det å gå dit fra bilvei?</p>
     <nav class="faner" role="tablist">
       <button role="tab" data-fane="funn" aria-selected="true">Funn</button>
@@ -30,8 +30,8 @@
     <!-- ================= FUNN ================= -->
     <section role="tabpanel" data-fane="funn">
       <div class="tall">
-        <div><b data-n="andel_innen_1km">23 %</b><span>av toppene har fotrute innen 1 km i luftlinje</span></div>
-        <div><b data-n="median_avstand">2,5 km</b><span>er median avstand fra topp til nærmeste fotrute</span></div>
+        <div><b data-n="andel_innen_1km">21 %</b><span>av toppene har fotrute innen 1 km i luftlinje</span></div>
+        <div><b data-n="median_avstand">2,6 km</b><span>er median avstand fra topp til nærmeste fotrute</span></div>
       </div>
 
       <h2>Gangtid fra bilvei i to fjellområder</h2>
@@ -39,20 +39,20 @@
 
       <h2>Hva kan vi lese ut av kartet?</h2>
       <ol class="funn">
-        <li><b>Tre av fire topper har ikke fotrute innen 1 km.</b> Turrutebasen beskriver først og fremst
+        <li><b>Nær fire av fem topper har ikke fotrute innen 1 km.</b> Turrutebasen beskriver først og fremst
           nettet mellom hytter, dalfører og parkeringer. De fleste toppene ligger utenfor det, også i godt
           utbygde turområder.</li>
         <li><b>Flest i Innlandet, størst andel i Nordland.</b> Innlandet har flest topper uten fotrute innen 1 km
-          (1 940). I Nordland gjelder det 93 % av toppene. Det kan skyldes at mange ruter der ikke er registrert i Turrutebasen.</li>
+          (1 228). I Nordland gjelder det 92 % av toppene. Det kan skyldes at mange ruter der ikke er registrert i Turrutebasen.</li>
         <li><b>Rutetettheten forklarer mye.</b> Kommuner med mange km fotrute per 100 km² har også større andel
-          topper nær en rute (rangkorrelasjon 0,73). Slå på laget «Fotrutetetthet» for å se mønsteret.</li>
+          topper nær en rute (rangkorrelasjon 0,72). Slå på laget «Fotrutetetthet» for å se mønsteret.</li>
         <li><b>Nærhet til vei betyr mer enn antall ruter.</b> Setesdalsheiene har lavere rutetetthet enn
-          Jotunheimen, men flere topper nås innen 3 timer (69 % mot 56 %). Heia er slakere, og flere veier går langt inn i fjellet,
+          Jotunheimen, men flere topper nås innen 3 timer (67 % mot 51 %). Heia er slakere, og flere veier går langt inn i fjellet,
           mens toppene i Jotunheimen er høyere og ligger lenger fra vei.</li>
-        <li><b>Hovedtallet tåler usikkerheten.</b> For 1 785 topper ligger toppunktet over 200 m fra navnet i SSR
-          (ring i kartet). Regner vi fra navnepunktet i stedet, endres andelen innen 1 km bare fra 22,7 % til 23,0 %.</li>
-        <li><b>OpenStreetMap mangler mange topper.</b> Bare 35 % av SSR-toppene har en OSM-topp innen 200 m
-          (via Overture Maps), mens 66 % av OSM-toppene finnes i SSR. Det autoritative registeret er langt mer fullstendig.</li>
+        <li><b>Hovedtallet tåler usikkerheten.</b> For 676 topper ligger toppunktet over 200 m fra navnet i SSR
+          (ring i kartet). Regner vi fra navnepunktet i stedet, endres andelen innen 1 km bare fra 21,5 % til 21,6 %.</li>
+        <li><b>OpenStreetMap mangler mange topper.</b> Bare 44 % av SSR-toppene har en OSM-topp innen 200 m
+          (via Overture Maps), mens 57 % av OSM-toppene finnes i SSR. Det autoritative registeret er langt mer fullstendig.</li>
       </ol>
 
       <div class="forventning">
@@ -60,8 +60,8 @@
         <table>
           <thead><tr><th></th><th>Anslag</th><th>Målt</th></tr></thead>
           <tbody>
-            <tr><td>Topper med fotrute innen 1 km</td><td>40 %</td><td>23 %</td></tr>
-            <tr><td>Jotunheimen innen 3 t fra bilvei</td><td>60 %</td><td>56 %</td></tr>
+            <tr><td>Topper med fotrute innen 1 km</td><td>40 %</td><td>21 %</td></tr>
+            <tr><td>Jotunheimen innen 3 t fra bilvei</td><td>60 %</td><td>51 %</td></tr>
           </tbody>
         </table>
         <p class="svak">Anslagene ble skrevet ned 19.11. før resultatene forelå. Det første var klart for høyt, det andre nesten riktig.</p>
@@ -122,7 +122,8 @@
         <li><h3>Data</h3>
           <p>Toppene er alle navn i Sentralt stedsnavnregister (SSR) av typen fjell, topp, høyde, haug eller ås
             som har en topp over 1 000 moh. i høydemodellen (Copernicus 30 m) innen 300 m. Toppunktet flyttes dit,
-            og navn som peker på samme topp slås sammen: 10 569 topper. Fotrutene er 138 290 segmenter (54 469 km) fra
+            og navn som peker på samme topp slås sammen: 10 569 topper. Av dem har 7 253 primærfaktor
+            på minst 30 m, det vil si at de rager minst 30 m over skaret mot høyere terreng. Bare de er med. Fotrutene er 138 290 segmenter (54 469 km) fra
             Turrutebasen, hentet fra Kartverkets WFS. Alt regnes i EUREF89 UTM 33, samme projeksjon som kartet, så avstander og arealer er nær riktige.</p></li>
         <li><h3>Avstand til fotrute</h3>
           <p>Luftlinje fra hvert toppunkt til nærmeste fotrute. Hovedtallet er andelen innen 1 km, og fargene i
@@ -137,12 +138,14 @@
             Bre (NVE Breatlas) og helning over 35° unngås. Forslagene viser metoden, de er ikke anbefalinger.</p></li>
         <li><h3>Kvalitet (ISO 19157)</h3>
           <p>Toppene er kontrollert mot OpenStreetMap-topper fra Overture Maps og mot et eldre toppdatasett
-            med ukjent opphav (85 % av de 2 997 gamle toppene finnes igjen). Fotrutenettet er sjekket for
+            med ukjent opphav (72 % av de 2 997 gamle toppene finnes igjen). Fotrutenettet er sjekket for
             topologi: 4 303 delnett og 740 kryss uten node, så avstand i luftlinje er brukt i stedet for nettverk.</p></li>
       </ol>
       <h2>Begrensninger</h2>
       <ul class="punkt">
         <li>Luftlinje sier ingenting om terrenget mellom topp og rute.</li>
+        <li>Primærfaktoren er regnet fra Copernicus (30 m). Kontroll mot DTM 10 i Jotunheimen og Setesdal gir nesten
+          samme antall topper over 30 m, men 9–12 % av enkelttoppene havner på hver sin side av grensen.</li>
         <li>Toblers formel er for rask i slakt terreng og for treg i bratt alpint terreng. Bre, snø, vær og
           klatring er ikke med.</li>
         <li>Turrutebasen er ikke komplett. Umerkede stier som bare finnes i N50 eller OpenStreetMap, er ikke med.</li>

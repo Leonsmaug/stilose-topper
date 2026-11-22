@@ -1,0 +1,40 @@
+{
+  "omrade": "jotunheimen",
+  "topper": 2672,
+  "copernicus_minus_dtm10_median_m": -0.2,
+  "abs_avvik_median_m": 2.6,
+  "abs_avvik_p90_m": 16.1,
+  "hoyde_copernicus_minus_dtm10_median_m": -1.1,
+  "samme_side_av_grense": {
+    "10": {
+      "andel_enige": 0.917,
+      "over_i_dtm10": 2452,
+      "over_i_copernicus": 2413
+    },
+    "20": {
+      "andel_enige": 0.909,
+      "over_i_dtm10": 2154,
+      "over_i_copernicus": 2087
+    },
+    "30": {
+      "andel_enige": 0.916,
+      "over_i_dtm10": 1827,
+      "over_i_copernicus": 1781
+    },
+    "50": {
+      "andel_enige": 0.928,
+      "over_i_dtm10": 1373,
+      "over_i_copernicus": 1328
+    },
+    "100": {
+      "andel_enige": 0.948,
+      "over_i_dtm10": 810,
+      "over_i_copernicus": 755
+    },
+    "150": {
+      "andel_enige": 0.963,
+      "over_i_dtm10": 505,
+      "over_i_copernicus": 461
+    }
+  }
+}

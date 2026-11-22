@@ -1,7 +1,7 @@
 """Steg 8: data til nettkartet (statiske filer, beslutning Q18).
 
 Skriver til nettkart/data/:
-- topper.geojson (EPSG:4326, 5 desimaler ≈ 1 m): alle 2 997 topper med avstand til fotrute, fylke,
+- topper.geojson (EPSG:4326, 5 desimaler ≈ 1 m): alle toppene (primærfaktor ≥ 30 m) med avstand til fotrute, fylke,
   posisjonsflagg og modellert gangtid der toppen ligger i et analyseområde
 - gangtid_<område>.png: gangtidsbånd 1–5 t som fargebilde i UTM 33 (40 m), ett per område.
   Som GeoJSON ble båndene 16 MB for Jotunheimen alene.
@@ -77,7 +77,7 @@ def main() -> None:
         (UT / gammel).unlink(missing_ok=True)
 
     omrader = [o for o in OMRADER if (DATA / o / "gangtid_sammendrag.json").exists()]
-    topper = gpd.read_parquet(DATA / "topper_4326.parquet")[["fid", "navn", "hoyde", "geometry"]]
+    topper = gpd.read_parquet(DATA / "topper_4326.parquet")[["fid", "navn", "hoyde", "primaer_m", "geometry"]]
     avst = pd.read_parquet(DATA / "topp_avstand.parquet", columns=["fid", "alle_m", "fylke"])
     kontroll = pd.read_parquet(DATA / "toppkontroll.parquet", columns=["fid", "flytting_m", "flagg"])
     # Gangtid fra hvert område, bare for topper i områdets kjerne (omrader.py)
@@ -90,7 +90,8 @@ def main() -> None:
     t["gangtid_t"] = t["gangtid_t"].round(1)
     # Flagg i kartet: toppunktet i høydemodellen ligger mer enn 200 m fra navnepunktet i SSR (steg 0c)
     t["flagg"] = t["flagg"].fillna(0).astype(int)
-    t = t[["fid", "navn", "hoyde", "fylke", "avstand_m", "gangtid_t", "omrade", "flagg", "flytting_m",
+    t["primaer_m"] = t["primaer_m"].round().astype(int)
+    t = t[["fid", "navn", "hoyde", "primaer_m", "fylke", "avstand_m", "gangtid_t", "omrade", "flagg", "flytting_m",
            "geometry"]]
     skriv(t, "topper.geojson")
 
