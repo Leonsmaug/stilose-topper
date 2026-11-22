@@ -42,8 +42,9 @@
         <li><b>Nær fire av fem topper har ikke fotrute innen 1 km.</b> Turrutebasen beskriver først og fremst
           nettet mellom hytter, dalfører og parkeringer. De fleste toppene ligger utenfor det, også i godt
           utbygde turområder.</li>
-        <li><b>Flest i Innlandet, størst andel i Nordland.</b> Innlandet har flest topper uten fotrute innen 1 km
-          (1 228). I Nordland gjelder det 92 % av toppene. Det kan skyldes at mange ruter der ikke er registrert i Turrutebasen.</li>
+        <li><b>Flest i Innlandet og Vestland, størst andel i nord.</b> Innlandet (1 228) og Vestland (1 221) har nesten like mange
+          topper uten fotrute innen 1 km. Andelen er høyest i Finnmark (96 %, men bare 23 topper) og Nordland (92 % av 587).
+          Det kan skyldes at mange ruter i nord ikke er registrert i Turrutebasen.</li>
         <li><b>Rutetettheten forklarer mye.</b> Kommuner med mange km fotrute per 100 km² har også større andel
           topper nær en rute (rangkorrelasjon 0,72). Slå på laget «Fotrutetetthet» for å se mønsteret.</li>
         <li><b>Nærhet til vei betyr mer enn antall ruter.</b> Setesdalsheiene har lavere rutetetthet enn
@@ -62,9 +63,11 @@
           <tbody>
             <tr><td>Topper med fotrute innen 1 km</td><td>40 %</td><td>21 %</td></tr>
             <tr><td>Jotunheimen innen 3 t fra bilvei</td><td>60 %</td><td>51 %</td></tr>
+            <tr><td>Flest topper uten rute</td><td>Vestland</td><td>Innlandet (1 228), Vestland like bak (1 221)</td></tr>
+            <tr><td>Størst andel uten rute</td><td>Finnmark</td><td>Finnmark (96 %, 23 topper)</td></tr>
           </tbody>
         </table>
-        <p class="svak">Anslagene ble skrevet ned 19.11. før resultatene forelå. Det første var klart for høyt, det andre nesten riktig.</p>
+        <p class="svak">Anslagene ble skrevet ned 19.11. før resultatene forelå. Det første var klart for høyt, det andre nesten riktig, og fylkene var omtrent riktige.</p>
       </div>
     </section>
 
@@ -130,7 +133,8 @@
             kartet viser seks avstandsklasser. Alle fotruter teller, også umerkede og de som følger vei.</p></li>
         <li><h3>Gangtid fra bilvei</h3>
           <p>Kartverkets DTM 10 slått sammen til celler på 20 × 20 m. Farten følger Toblers formel,
-            <span class="formel">v = 6 · e<sup>−3,5·|s+0,05|</sup> km/t</span>, der s er helningen. Utenfor
+            <span class="formel">v = 6 · e<sup>−3,5·(|s|+0,05)</sup> km/t</span>, der s er helningen. Formelen brukes
+            likt opp og ned (oppoverbakke-varianten i begge retninger), fordi turen fra vei til topp stort sett går oppover. Utenfor
             sti brukes 0,6 × Tobler. Vann er sperret der ingen vei eller rute krysser. Start er alle celler med
             vei åpen for bil (Overture Maps, filtrert). Minste samlede tid fra vei regnes for hver celle.</p></li>
         <li><h3>Trasé-forslag</h3>

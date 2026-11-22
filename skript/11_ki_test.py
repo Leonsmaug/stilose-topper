@@ -7,6 +7,8 @@ og lager et spørreskjema og en fasit fra våre egne data. Spørsmålene stilles
 Hypotese (skriv ned før testen): modellen treffer bedre i Lom enn i Valle/Bykle, fordi Jotunheimen er mye
 mer omtalt på nett. Pensum 3.3: «modell: kjenner Oslo bedre enn Bykle».
 
+Utvalget er bare topper med primærfaktor minst 30 m som har gangtid i fasiten (ligger i et av gangtidsområdene).
+
 Skriver ki_test/sporsmal.md, ki_test/fasit.csv og ki_test/svar.csv (tom mal).
 """
 import csv
@@ -28,12 +30,17 @@ def main() -> None:
     g = pd.concat([pd.read_parquet(DATA / o / "topper_gangtid.parquet", columns=["fid", "gangtid_t"])
                    for o in ["jotunheimen", "setesdal"]]).groupby("fid")["gangtid_t"].min()
     a = a.join(g, on="fid")
+    # Bare topper med primærfaktor minst 30 m (samme utvalg som kartet) og med gangtid i fasiten
+    prim = pd.read_parquet(DATA / "topper_4326.parquet", columns=["fid", "primaer_m"]).set_index("fid")["primaer_m"]
+    a = a.join(prim, on="fid")
+    a = a[(a["primaer_m"] >= 30) & a["gangtid_t"].notna()]
     navn = {"3434": "Lom", "4221": "Valle", "4222": "Bykle"}
     rader = []
     for gruppe, koder in GRUPPER.items():
         utvalg = a[a["kommunenr"].isin(koder)].sample(10, random_state=FRO).sort_values("navn")
         for r in utvalg.itertuples():
             rader.append({"gruppe": gruppe, "fid": r.fid, "navn": r.navn, "hoyde": r.hoyde,
+                          "primaer_m": round(float(r.primaer_m)),
                           "kommune": navn[r.kommunenr], "fasit_avstand_km": round(r.alle_m / 1000, 1),
                           "fasit_merket_innen_1km": "ja" if r.alle_m < 1000 else "nei",
                           "fasit_gangtid_t": round(float(r.gangtid_t), 1)})

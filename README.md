@@ -3,7 +3,7 @@
 Prosjektoppgave i IS-930 Geografisk IT og KI (UiA, høsten 2026). Hvor langt er det fra Norges 7 253 navngitte
 topper over 1 000 moh. til nærmeste merkede fotrute i Turrutebasen, og hvor lang tid tar det å gå dit fra bilvei?
 
-**Nettkart (prototype):** `nettkart/` publiseres på Cloudflare Pages. Bare statiske filer, ingen database.
+**Nettkart (prototype):** `nettkart/` publiseres på Cloudflare Workers som statiske filer (`wrangler.jsonc`, «Import a repository»). Bare statiske filer, ingen database.
 
 ## Toppene
 
@@ -33,6 +33,16 @@ som kontroll, sammen med OpenStreetMap-toppene i Overture Maps (steg 4 og 4b).
 | Gamle topper (2 997) som finnes igjen innen 300 m | 72 % (85 % uten krav til primærfaktor) |
 
 Detaljer i `resultater/*.json` og figurer i `figurer/`.
+
+## Figurer, skjermbilder og KI-logg
+
+- `figurer/figur_konsept.png`, `figur_arkitektur.png`, `figur_flyt.png`: utkast til figurene i løsningsskissen
+  (kilde i `figurer/kilde/figurer.html`, lages med `node figurer/kilde/fig.cjs`).
+- `figurer/skjermbilder/`: nettkartet 22.11.2026 (Playwright, `figurer/kilde/skjermbilder.cjs`). Bakgrunnskartet
+  fra Kartverket mangler fordi skjermbildene er tatt i et miljø uten tilgang til kartcachen.
+- `figurer/nettkart_reserve.pdf`: skjermbilder og all panelteksten, i tilfelle lenken ikke virker.
+- `ki_logg.md`: hva KI-en gjorde, hva Ole bestemte og korrigerte, og stille feil som ble funnet.
+- `ki_test/`: blindtest (Ø7) av en språkmodell uten nettsøk, 10 topper i Lom og 10 i Valle og Bykle.
 
 ## Skript (`skript/`)
 
