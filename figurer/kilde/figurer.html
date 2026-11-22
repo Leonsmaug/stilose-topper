@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<style>
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; margin: 0; background: #fff; color: #1d2329; }
+  .fig { width: 1400px; padding: 36px 40px 40px; box-sizing: border-box; background: #fff; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .under { color: #5b6670; font-size: 16px; margin: 0 0 26px; }
+  .rad { display: flex; gap: 18px; align-items: stretch; }
+  .kol { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .kolhode { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #5b6670; font-weight: 700; margin-bottom: 2px; }
+  .boks { border: 1.5px solid #c9d1d8; border-radius: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.35; background: #f7f9fa; }
+  .boks b { display: block; font-size: 16px; margin-bottom: 3px; }
+  .boks small { color: #5b6670; font-size: 13px; }
+  .kilde { background: #eef4fb; border-color: #9fbfe0; }
+  .beh { background: #f3f7ef; border-color: #a9c79a; }
+  .lag { background: #fbf6ec; border-color: #dcc08b; }
+  .ut { background: #fbeef3; border-color: #d99ab3; }
+  .grå { background: #f2f2f2; border-color: #bbb; border-style: dashed; }
+  .pil { display: flex; align-items: center; font-size: 30px; color: #8a96a0; }
+  .steg { display: inline-block; font-weight: 700; color: #b5135d; margin-right: 6px; }
+  .note { margin-top: 22px; font-size: 13px; color: #5b6670; }
+  .kjede { display: flex; gap: 10px; align-items: center; }
+  .kjede .boks { flex: 1; }
+</style></head><body>
+
+<!-- 1 Konsept -->
+<div class="fig" id="konsept">
+  <h1>Konsept: fra register til beslutningsstøtte</h1>
+  <p class="under">Prototypen svarer på ett spørsmål med åpne data, og gir grunnlag for en faglig vurdering. Den anbefaler ingen nye ruter.</p>
+  <div class="rad">
+    <div class="kol"><div class="kolhode">Spørsmål</div>
+      <div class="boks kilde"><b>Hvor ligger toppene uten merket rute?</b>Hvor langt er det fra Norges navngitte topper over 1 000 moh. til nærmeste fotrute i Turrutebasen?</div>
+      <div class="boks kilde"><b>Hvor langt er det fra vei?</b>Hvor lang tid tar det å gå fra bilvei til toppene i to fjellområder?</div>
+    </div>
+    <div class="pil">→</div>
+    <div class="kol"><div class="kolhode">Åpne data</div>
+      <div class="boks beh"><b>Topper</b>Stedsnavn (SSR) + høydemodell, primærfaktor ≥ 30 m: 7 253 topper</div>
+      <div class="boks beh"><b>Ruter</b>Turrutebasen (Kartverket), 54 469 km fotrute</div>
+      <div class="boks beh"><b>Terreng og vei</b>DTM 10, Copernicus 30 m, Overture Maps veier og vann</div>
+    </div>
+    <div class="pil">→</div>
+    <div class="kol"><div class="kolhode">Analyse</div>
+      <div class="boks lag"><b>Avstand</b>Luftlinje fra topp til nærmeste fotrute, hele landet</div>
+      <div class="boks lag"><b>Gangtid</b>Tobler på DTM 10 fra nærmeste bilvei, Jotunheimen og Setesdalsheiene</div>
+      <div class="boks lag"><b>Datakvalitet</b>ISO 19157: fullstendighet, posisjon, tematisk nøyaktighet</div>
+    </div>
+    <div class="pil">→</div>
+    <div class="kol"><div class="kolhode">Hvem bruker det</div>
+      <div class="boks ut"><b>DNT (tenkt virksomhet)</b>Oversikt før vurdering av rutebehov, sammen med vern, villrein og grunneiere</div>
+      <div class="boks ut"><b>Kartverket</b>Mulige hull i Turrutebasen, for eksempel i Nordland</div>
+      <div class="boks ut"><b>Sensor og publikum</b>Nettkart med funn, metode og begrensninger</div>
+    </div>
+  </div>
+  <p class="note">«Uten merket rute» sier bare at Turrutebasen ikke har en fotrute nær toppen. Det sier ingenting om hvor krevende eller trygg toppen er.</p>
+</div>
+
+<!-- 2 Arkitektur -->
+<div class="fig" id="arkitektur">
+  <h1>Arkitektur</h1>
+  <p class="under">Tung analyse kjøres én gang i Python. Nettkartet leser bare statiske filer, så det virker uten database og uten server.</p>
+  <div class="rad">
+    <div class="kol"><div class="kolhode">Kilder</div>
+      <div class="boks kilde"><b>Turrutebasen</b><small>Kartverket WFS (wfs.geonorge.no)</small></div>
+      <div class="boks kilde"><b>Stedsnavn (SSR)</b><small>ws.geonorge.no, per kommune</small></div>
+      <div class="boks kilde"><b>Copernicus DEM 30 m</b><small>AWS S3, Cloud Optimized GeoTIFF</small></div>
+      <div class="boks kilde"><b>DTM 10</b><small>nedlasting.geonorge.no (bestilling)</small></div>
+      <div class="boks kilde"><b>Overture Maps</b><small>GeoParquet fra S3 (veier, vann, OSM-topper)</small></div>
+    </div>
+    <div class="pil">→</div>
+    <div class="kol"><div class="kolhode">Behandling</div>
+      <div class="boks beh"><b>Python-skript 00–11</b>GeoPandas, Shapely, rasterio, scikit-image, SciPy<br><small>Kjørt i Claude Code-sandkasse, alt i EUREF89 UTM 33</small></div>
+      <div class="boks beh"><b>Mellomlager</b>GeoParquet og GeoTIFF<br><small>data/ (ikke i git)</small></div>
+      <div class="boks beh"><b>Kode og resultater</b>GitHub-repo, resultater/*.json, kvalitetsrapport</div>
+    </div>
+    <div class="pil">→</div>
+    <div class="kol"><div class="kolhode">Lagring og publisering</div>
+      <div class="boks lag"><b>Statiske kartfiler</b>GeoJSON, PNG-flater, rutefliser<br><small>hver fil &lt; 25 MB</small></div>
+      <div class="boks lag"><b>Cloudflare Workers</b>statiske filer fra GitHub<br><small>Workers Builds ved hver push</small></div>
+      <div class="boks lag"><b>Supabase PostGIS</b>topper_primaer30<br><small>for spørringer, ikke nødvendig for kartet</small></div>
+      <div class="boks lag"><b>GeoPackage</b>alle lag for QGIS</div>
+    </div>
+    <div class="pil">→</div>
+    <div class="kol"><div class="kolhode">Bruk</div>
+      <div class="boks ut"><b>Nettkart</b>OpenLayers + proj4, UTM 33<br><small>Bakgrunn: Kartverket WMTS</small></div>
+      <div class="boks ut"><b>Punktinfo ved klikk</b><small>ws.geonorge.no (valgfritt, kartet virker uten)</small></div>
+      <div class="boks ut"><b>QGIS og SQL</b><small>videre analyse</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 Analyseflyt -->
+<div class="fig" id="flyt">
+  <h1>Analyseflyt (skript 00–11)</h1>
+  <p class="under">Hvert steg skriver filer som neste steg leser. Hele kjeden kan kjøres på nytt fra åpne kilder.</p>
+  <div class="kolhode">Fotruter</div>
+  <div class="kjede">
+    <div class="boks kilde"><span class="steg">00</span>Hent Turrutebasen (WFS)</div><div class="pil">→</div>
+    <div class="boks beh"><span class="steg">01</span>Les og rydd fotruter</div><div class="pil">→</div>
+    <div class="boks beh"><span class="steg">02</span>Topologi: komponenter og hull</div><div class="pil">→</div>
+    <div class="boks lag"><span class="steg">09</span>Rutefliser til kartet</div>
+  </div>
+  <div class="kolhode" style="margin-top:20px">Topper</div>
+  <div class="kjede">
+    <div class="boks kilde"><span class="steg">00b</span>Hent SSR-navn</div><div class="pil">→</div>
+    <div class="boks beh"><span class="steg">00c</span>Topp i høydemodell ≥ 1 000 m, slå sammen (10 569)</div><div class="pil">→</div>
+    <div class="boks beh"><span class="steg">00d</span>Primærfaktor (Copernicus)<br><small><span class="steg">00e</span>kontroll mot DTM 10</small></div><div class="pil">→</div>
+    <div class="boks beh"><span class="steg">00f</span>Filter ≥ 30 m (7 253)</div>
+  </div>
+  <div class="kolhode" style="margin-top:20px">Analyse</div>
+  <div class="kjede">
+    <div class="boks lag"><span class="steg">03</span>Avstand topp → fotrute, hele landet</div><div class="pil">→</div>
+    <div class="boks lag"><span class="steg">04</span>Kontroll mot Overture/OSM<br><small><span class="steg">04b</span>OSM-topper</small></div><div class="pil">→</div>
+    <div class="boks lag"><span class="steg">10</span>Rutetetthet per kommune</div>
+  </div>
+  <div class="kjede" style="margin-top:12px">
+    <div class="boks kilde"><span class="steg">05</span>Overture veier og vann</div><div class="pil">→</div>
+    <div class="boks lag"><span class="steg">06</span>Gangtid fra bilvei (Tobler, DTM 10)</div><div class="pil">→</div>
+    <div class="boks lag"><span class="steg">07</span>Trasé-forslag (minste kostnad)</div>
+  </div>
+  <div class="kolhode" style="margin-top:20px">Ut</div>
+  <div class="kjede">
+    <div class="boks ut"><span class="steg">08</span>Nettkartdata (GeoJSON, PNG)</div><div class="pil">→</div>
+    <div class="boks ut">Nettkart på Cloudflare</div>
+    <div class="boks ut">Supabase og GeoPackage</div>
+    <div class="boks ut"><span class="steg">11</span>KI-test (Ø7)</div>
+  </div>
+  <p class="note">Steg 05–07 kjøres per område: OMRADE=jotunheimen eller setesdal.</p>
+</div>
+</body></html>

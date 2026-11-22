@@ -3,10 +3,10 @@
 Oles prosjektoppgave i IS-930 (frist 6.12.2026). Svar, kommentarer og commit-meldinger på norsk.
 Oppgaven er plan, løsningsskisse og prototyper, ikke et ferdig gjennomført prosjekt. Ole skriver rapporten selv.
 
-- `nettkart/` publiseres med Cloudflare Pages (tom byggekommando, utdatamappe `nettkart`). Ole installerer ingenting lokalt.
+- `nettkart/` publiseres på Cloudflare Workers som statiske filer (`wrangler.jsonc`, assets fra `nettkart/`), bygget av Workers Builds fra GitHub. Ole installerer ingenting lokalt.
 - Nettkartet skal bare lese statiske filer, så lenken virker for sensor selv om Supabase er pauset.
   Hver fil < 25 MB, helst < 5 MB.
-- Resultater ligger også i Supabase-prosjektet «mitt prosjekt» (tabellene `topper`, `topp_resultat`, `trase_forslag`).
+- Resultater ligger også i Supabase-prosjektet «mitt prosjekt» (`topper_primaer30` er gjeldende; `topper`, `topp_resultat` og `trase_forslag` har gamle tall).
 - Endrer du kartdata, kjør `skript/08_lag_nettkart_data.py` og test med Playwright (Chromium i `/opt/pw-browsers`,
   `--use-angle=swiftshader`). Sandkassen når ikke Kartverkets cache: avbryt flisene i testen.
 - Nettkartet er i EUREF89 UTM 33 (EPSG:25833) med OpenLayers og proj4 fra `nettkart/vendor/` (ingen CDN).

@@ -1,21 +1,21 @@
-gruppe,fid,navn,hoyde,kommune,fasit_avstand_km,fasit_merket_innen_1km,fasit_gangtid_t
-Lom,11,Austre Memurutinden,2295,Lom,5.4,nei,6.3
-Lom,2300,Blåhøe,1437,Lom,3.5,nei,1.9
-Lom,167,Hesthøi,2019,Lom,2.6,nei,5.0
-Lom,170,Kalven,2017,Lom,3.8,nei,3.1
-Lom,364,Rundhøe,1820,Lom,4.7,nei,2.6
-Lom,123,Skarddalstinden,2087,Lom,1.5,nei,5.1
-Lom,197,Steinbukampen,1989,Lom,1.9,nei,3.8
-Lom,440,Storhøe,1774,Lom,4.2,nei,4.3
-Lom,7911,Veslfjellet,1095,Lom,3.4,nei,0.4
-Lom,350,Veslivilen,1831,Lom,5.1,nei,4.3
-Valle og Bykle,2844,Buktenuten,1387,Bykle,1.6,nei,4.8
-Valle og Bykle,5602,Gyvassfjellet,1205,Bykle,0.3,ja,0.6
-Valle og Bykle,9701,Hallvorsnuten,1028,Valle,2.5,nei,1.6
-Valle og Bykle,7018,Nyestøylfjødd,1133,Valle,0.5,ja,1.1
-Valle og Bykle,7698,Raudrokknuten,1104,Bykle,2.2,nei,1.5
-Valle og Bykle,5988,Rundeberget,1183,Bykle,0.2,ja,1.0
-Valle og Bykle,4122,Skargjevassnuten,1293,Bykle,6.7,nei,1.1
-Valle og Bykle,4675,Smalevasseggi,1257,Bykle,1.8,nei,4.3
-Valle og Bykle,6385,Valefjell,1162,Valle,0.0,ja,0.8
-Valle og Bykle,9838,Vermålsåsen,1024,Valle,1.9,nei,0.7
+gruppe,fid,navn,hoyde,primaer_m,kommune,fasit_avstand_km,fasit_merket_innen_1km,fasit_gangtid_t
+Lom,1610,Dyrhaugslogan,1512,48,Lom,1.5,nei,0.4
+Lom,3970,Geithøe,1304,278,Lom,4.1,nei,1.2
+Lom,489,Grjothovden,1748,75,Lom,4.2,nei,2.9
+Lom,167,Hesthøi,2019,216,Lom,2.6,nei,5.0
+Lom,334,Kyrkjeoksle,1837,65,Lom,0.5,ja,1.8
+Lom,106,Lindbergtinden,2103,44,Lom,3.9,nei,4.4
+Lom,517,Skarvhøe,1735,80,Lom,1.8,nei,2.9
+Lom,274,Smådalshøe,1887,148,Lom,3.6,nei,2.4
+Lom,179,Storbreatinden,2008,75,Lom,5.1,nei,3.5
+Lom,185,Store Rauddalseggje,2002,119,Lom,1.0,nei,7.2
+Valle og Bykle,5703,Djupatjønnuten,1199,135,Bykle,0.6,ja,0.5
+Valle og Bykle,5602,Gyvassfjellet,1205,118,Bykle,0.3,ja,0.6
+Valle og Bykle,4614,Melrakknuten,1261,75,Valle,2.3,nei,3.9
+Valle og Bykle,2575,Merakknuten,1413,33,Bykle,0.2,ja,3.1
+Valle og Bykle,4240,Reinskvævnuten,1286,77,Bykle,9.7,nei,4.4
+Valle og Bykle,5180,Skrumlenuten,1227,69,Bykle,0.4,ja,6.4
+Valle og Bykle,5042,Torsteinsnut,1235,87,Bykle,2.9,nei,3.0
+Valle og Bykle,6485,Vierheii,1156,114,Valle,0.6,ja,0.8
+Valle og Bykle,3516,Ytre Kalleskarnuten,1336,34,Bykle,1.1,nei,2.0
+Valle og Bykle,4652,Øystøylfjellet,1258,48,Bykle,5.5,nei,1.3
